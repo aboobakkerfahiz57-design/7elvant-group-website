@@ -53,8 +53,8 @@
 <div class="modalback" id="modalBack"><div class="modal"><div class="modalhead"><h2 id="modalTitle">Add record</h2><button class="iconbtn" id="closeModal">×</button></div><form id="recordForm"><div class="formgrid" id="formFields"></div><div class="formactions"><button class="btn" type="button" id="cancelModal">Cancel</button><button class="btn primary" type="submit">Save record</button></div></form></div></div><div class="toast" id="toast"></div>
 <script>
 /* CONFIG: Add Supabase project URL and anon/publishable key. Never use service_role here. */
-const SUPABASE_URL="YOUR_SUPABASE_PROJECT_URL";
-const SUPABASE_ANON_KEY="YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY";
+const SUPABASE_URL="https://acujujshziompbumngpp.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_lfSkqRan7vLzyM8EQC5uQg_K4r0Q1qC";
 let sb=null;const configured=SUPABASE_URL.startsWith("https://")&&!SUPABASE_URL.includes("YOUR_SUPABASE")&&SUPABASE_ANON_KEY.length>30&&!SUPABASE_ANON_KEY.includes("YOUR_SUPABASE");
 if(configured&&window.supabase)sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 const state={businesses:[["TBD GROUP","Parent business","Builders, property development and interior design.","TBD"],["TBD Builders & Developers","Construction","Construction and development projects.","TB"],["SR PRIME Properties","Real estate","Properties and real estate development.","SR"],["AURELIV Interiors.Design","Interior design","Interior design and space transformation.","AU"],["COREVA Business Solutions","Business solutions","Business solutions and digital services.","CO"],["VELORA DIGITAL","Digital services","Websites, digital platforms and creative technology.","VD"],["VELORA TAP","NFC solutions","NFC identity, smart profiles and connected experiences.","VT"],["RIJAL AL-FAJR","Community initiative","A community initiative encouraging Fajr congregation.","RA"]].map(([name,type,description,initials])=>({name,type,description,initials})),enquiries:[],customers:[],projects:[],transactions:[],invoices:[],documents:[]};
