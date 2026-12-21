@@ -1,172 +1,2685 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#031326">
-  <meta name="description" content="7ELVANT GROUP — Where Ambition Meets Opportunity. A growing business ecosystem across development, interiors, business solutions, digital technology and community initiatives.">
-  <title>7ELVANT GROUP | Where Ambition Meets Opportunity</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <meta content="#031326" name="theme-color"/>
+  <meta content="7ELVANT GROUP &mdash; Where Ambition Meets Opportunity. A growing business ecosystem across development, interiors, business solutions, digital technology and community initiatives." name="description"/>
+  <title>
+   7ELVANT GROUP | Where Ambition Meets Opportunity
+  </title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
   <style>
-    :root{--bg:#020b16;--navy:#041426;--navy2:#08213b;--blue:#078cff;--cyan:#20c7ff;--white:#f5f9ff;--muted:#a9bbce;--line:rgba(143,196,235,.18);--glass:rgba(5,22,40,.78);--gold:#e9bd78;--radius:22px}
-    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px}body{margin:0;background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}button{cursor:pointer}.container{width:min(1220px,calc(100% - 48px));margin:auto}
-    #introGate{position:fixed;inset:0;z-index:3000;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 50% 15%,#07518a 0,transparent 40%),linear-gradient(145deg,#010711,#061b32 58%,#010711);transition:opacity .65s,visibility .65s}#introGate.hide{opacity:0;visibility:hidden;pointer-events:none}.gate-card{width:min(510px,100%);padding:34px 30px;text-align:center;border:1px solid #168bd177;border-radius:28px;background:linear-gradient(145deg,rgba(7,30,52,.96),rgba(2,12,24,.96));box-shadow:0 28px 100px #000b,0 0 65px #008cff22;backdrop-filter:blur(22px);animation:rise .8s both}.gate-logo{width:118px;height:118px;object-fit:contain;margin-bottom:12px;filter:drop-shadow(0 0 18px #078cff55)}.eyebrow,.section-label{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:#72ceff;font-weight:800}.gate-card h1{font:800 clamp(27px,5vw,39px)/1.13 Manrope,sans-serif;margin:13px 0}.gate-card p{color:var(--muted);line-height:1.7;margin:0 auto 22px;max-width:390px}.gate-input{display:flex;gap:10px}.gate-input input{min-width:0;flex:1;background:#03172b;border:1px solid #315c7c;color:white;border-radius:13px;padding:15px 16px;outline:none}.gate-input input:focus,.contact-form input:focus,.contact-form textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #00aaff22}.gate-note{font-size:11px!important;margin:16px 0 0!important;color:#7894ad!important}
-    .primary-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:14px 20px;background:linear-gradient(105deg,#0878e8,#0abaff);color:white;font-weight:800;box-shadow:0 9px 28px #008cff33;transition:.25s}.primary-btn:hover{transform:translateY(-3px);box-shadow:0 14px 34px #008cff55}.outline-btn{display:inline-flex;align-items:center;gap:9px;border:1px solid #18baff;border-radius:12px;padding:13px 19px;font-weight:800;background:#071a2b99;transition:.25s}.outline-btn:hover{background:#0b8fea22;transform:translateY(-3px)}
-    header{position:absolute;top:0;left:0;right:0;z-index:100}.nav{height:92px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:9px;min-width:178px}.brand img{width:68px;height:68px;object-fit:contain;filter:drop-shadow(0 0 12px #078cff33)}.brand-word{font:800 17px Manrope,sans-serif;letter-spacing:1px}.brand-word small{display:block;font:600 9px 'DM Sans';letter-spacing:4px;text-align:center;margin-top:2px}.nav-links{display:flex;align-items:center;gap:30px;color:#e4edf7;font-size:13px;font-weight:700}.nav-links a{position:relative;padding:10px 0}.nav-links a:after{content:'';position:absolute;bottom:2px;left:0;width:0;height:2px;background:var(--cyan);box-shadow:0 0 12px var(--cyan);transition:.25s}.nav-links a:hover:after,.nav-links a.active:after{width:100%}.nav-cta{border:1px solid var(--cyan);border-radius:30px;padding:12px 18px;font-size:12px;font-weight:800;box-shadow:0 0 20px #00aaff1c;transition:.25s;white-space:nowrap}.nav-cta:hover{background:#078cff}.menu-toggle{display:none;background:#061a2caa;border:1px solid var(--line);color:white;border-radius:10px;padding:9px 12px;font-size:20px}
-    .hero{position:relative;min-height:790px;display:flex;align-items:center;overflow:hidden;background:#041426;isolation:isolate}.hero:before{content:'';position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(1,10,20,.98) 0%,rgba(2,14,28,.9) 34%,rgba(2,14,28,.26) 68%,rgba(2,14,28,.08) 100%),linear-gradient(0deg,#020b16 0%,transparent 26%),url('assets/hero-7elvant.png') center right/cover no-repeat;transform:scale(1.025);animation:heroReveal 1.5s ease-out both}.hero:after{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 72% 43%,#078cff18,transparent 38%),linear-gradient(180deg,#020b1633,transparent 30%,#020b1644);pointer-events:none}.hero-inner{width:100%;padding-top:115px;padding-bottom:150px}.hero-content{max-width:660px;position:relative;z-index:2}.hero-kicker{letter-spacing:6px;text-transform:uppercase;font-size:11px;color:#b9d5ed;font-weight:800}.hero h1{font:800 clamp(44px,6.1vw,78px)/1.04 Manrope,sans-serif;letter-spacing:-3px;margin:19px 0 22px;text-shadow:0 5px 35px #0008}.hero h1 span{color:var(--blue);text-shadow:0 0 28px #008cff55}.hero-copy{max-width:535px;color:#d4e1ef;font-size:16px;line-height:1.8}.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}.hero-badge{display:inline-flex;align-items:center;gap:9px;margin-top:25px;color:#c8dced;font-size:11px;letter-spacing:1.4px;text-transform:uppercase}.hero-badge:before{content:'';width:30px;height:1px;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}.hero-stats{position:absolute;z-index:3;bottom:25px;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr);padding-top:19px;border-top:1px solid #b7d8f533}.stat{display:flex;align-items:center;gap:14px;padding:8px 22px;border-right:1px solid #b7d8f533}.stat:first-child{padding-left:0}.stat:last-child{border:0}.stat-icon{font-size:25px;color:#e9f6ff}.stat strong{display:block;font:800 21px Manrope}.stat span{font-size:11px;color:#bdcfe0}
-    .personal-welcome{display:none;padding:17px 0;background:linear-gradient(90deg,#06213a,#07345a,#06213a);border-top:1px solid #168bd144;border-bottom:1px solid #168bd144}.personal-welcome.show{display:block}.welcome-inner{display:flex;align-items:center;justify-content:space-between;gap:18px}.personal-welcome strong{font:800 17px Manrope}.personal-welcome p{margin:4px 0 0;color:#b8cde0;font-size:12px}.voice-control{border:1px solid #4ebfff;background:#08223a;color:#dff5ff;border-radius:30px;padding:9px 14px;font-size:11px;font-weight:800;white-space:nowrap}
-    section{padding:96px 0;position:relative}.section-title{font:800 clamp(30px,4vw,48px)/1.15 Manrope;margin:14px 0 16px;letter-spacing:-1.5px}.section-copy{color:var(--muted);line-height:1.85;max-width:680px;font-size:14px}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}.about-visual{min-height:390px;border:1px solid #1b4a70;border-radius:26px;position:relative;overflow:hidden;background:linear-gradient(145deg,#06182caa,#020914bb),url('assets/hero-7elvant.png') center/cover;box-shadow:inset 0 0 65px #008cff12,0 30px 80px #0005;transform-style:preserve-3d}.about-visual:before{content:'7';position:absolute;inset:0;display:grid;place-items:center;font:900 290px/1 Manrope;color:transparent;-webkit-text-stroke:2px #168ff8;text-shadow:0 0 45px #008cff88;transform:rotate(-8deg);animation:float 6s ease-in-out infinite}.about-visual:after{content:'EXCELLENCE  •  LEADERSHIP  •  VISION';position:absolute;bottom:27px;left:0;right:0;text-align:center;letter-spacing:2px;font-size:9px;color:#a9dfff}.about-pill{position:absolute;z-index:2;top:24px;left:24px;border:1px solid #2c8bcb;border-radius:30px;padding:9px 13px;color:#aee2ff;font-size:10px;background:#06182dcc}.orbit{position:absolute;width:230px;height:230px;border:1px solid #23aaff55;border-radius:50%;left:50%;top:47%;transform:translate(-50%,-50%) rotateX(67deg);box-shadow:0 0 30px #078cff22}
-    .businesses{background:linear-gradient(180deg,#041426,#061a2e 50%,#041426)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:35px}.business-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:19px}.business-card{min-height:360px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#0a2540,#071629);position:relative;overflow:hidden;transition:.35s;transform-style:preserve-3d}.business-card:hover{transform:translateY(-8px) rotateX(1deg);border-color:#168fe0;box-shadow:0 22px 50px #0005,0 0 28px #078cff13}.business-image{height:185px;position:relative;overflow:hidden;background:#071629}.business-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .65s}.business-card:hover .business-image img{transform:scale(1.07)}.business-image:after{content:'';position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#071629)}.business-body{padding:0 23px 24px;position:relative;margin-top:-4px}.card-number{color:#46baff;font:800 10px Manrope;letter-spacing:2px}.business-card h3{font:800 18px/1.3 Manrope;margin:11px 0 9px}.business-card p{color:#a9bbce;line-height:1.7;font-size:12px;margin:0 0 15px}.card-arrow{position:absolute;right:23px;bottom:19px;color:#42baff;font-size:21px}.sub-ventures{margin-top:26px;padding:23px;border:1px solid #1c527a;border-radius:18px;background:linear-gradient(110deg,#08213a,#06172a)}.sub-ventures h3{font:800 15px Manrope;margin:0 0 13px}.sub-venture-list{display:flex;flex-wrap:wrap;gap:10px}.sub-venture-list span{border:1px solid #275779;border-radius:30px;padding:9px 13px;color:#d7e9f7;font-size:11px;background:#06172a}.business-footnote{margin-top:20px;color:#7794ad;font-size:11px;line-height:1.7}
-    .values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:32px}.value{padding:25px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#09233c,#061426);transition:.3s}.value:hover{border-color:#168fe0;transform:translateY(-5px)}.value h3{font:800 16px Manrope;margin:0 0 9px}.value p{font-size:12px;color:#9fb5ca;line-height:1.7;margin:0}
-    .founder{background:linear-gradient(180deg,#041426,#061b30)}.founder-panel{display:grid;grid-template-columns:.8fr 1.2fr;gap:36px;align-items:center;padding:30px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(120deg,#08223b,#041426)}.founder-mark{min-height:270px;border-radius:18px;background:linear-gradient(145deg,#092d4c,#020b16);display:grid;place-items:center;position:relative;overflow:hidden}.founder-mark img{width:150px;height:150px;object-fit:contain;filter:drop-shadow(0 0 20px #078cff44)}.founder-mark:after{content:'LEADERSHIP • VISION • TRANSFORMATION';position:absolute;bottom:18px;font-size:9px;letter-spacing:1.5px;color:#8ccfff}.founder-panel h2{font:800 clamp(27px,3.3vw,40px)/1.15 Manrope;margin:12px 0}.founder-panel p{color:var(--muted);font-size:13px;line-height:1.8}.founder-role{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#55c2ff;font-weight:800}
-    .contact{background:radial-gradient(ellipse at 75% 45%,#07518a22,transparent 42%),#020b16}.contact-panel{display:grid;grid-template-columns:1fr 1fr;gap:55px;padding:42px;border:1px solid #1b4b70;border-radius:25px;background:linear-gradient(125deg,#08233dcc,#041426ee);box-shadow:0 25px 70px #0004}.contact-links{display:grid;gap:10px;margin-top:27px}.contact-link{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#061a2c}.contact-link span{display:block;color:#65c8ff;font-size:9px;letter-spacing:2px;margin-bottom:5px}.contact-link strong{font-size:13px}.contact-form{display:grid;gap:12px;align-content:center}.contact-form input,.contact-form textarea{width:100%;border:1px solid #31516c;background:#06182a;color:white;border-radius:11px;padding:14px 15px;outline:none}.contact-form textarea{min-height:115px;resize:vertical}.form-hint{font-size:10px;color:#829db5;line-height:1.5}.footer-inner{min-height:110px;display:flex;align-items:center;justify-content:space-between;gap:20px;border-top:1px solid var(--line)}.footer-brand{display:flex;align-items:center;gap:10px;font:800 13px Manrope;letter-spacing:1px}.footer-brand img{width:56px;height:56px;object-fit:contain}.footer-inner>span{font-size:11px;color:#829bb2}.to-top{width:38px;height:38px;border:1px solid #2c6a92;border-radius:50%;display:grid;place-items:center;color:#8bd9ff}#welcomeToast{position:fixed;z-index:1500;right:22px;bottom:22px;width:min(420px,calc(100% - 44px));padding:17px 19px;border:1px solid #238ec8;border-radius:15px;background:#061c30ed;box-shadow:0 15px 45px #0008;opacity:0;transform:translateY(18px);pointer-events:none;transition:.35s}#welcomeToast.show{opacity:1;transform:translateY(0)}#welcomeToast strong,#welcomeToast span{display:block}#welcomeToast strong{font:800 14px Manrope;margin-bottom:5px}#welcomeToast span{font-size:11px;color:#a9c1d6;line-height:1.6}.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.reveal.visible{opacity:1;transform:none}
-    @keyframes rise{from{opacity:0;transform:translateY(20px) scale(.98)}to{opacity:1;transform:none}}@keyframes heroReveal{from{opacity:.45;transform:scale(1.07)}to{opacity:1;transform:scale(1.025)}}@keyframes float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-12px) rotate(-5deg)}}
-    @media(max-width:950px){.nav-links{gap:17px}.hero{min-height:760px}.hero-content{max-width:570px}.hero-stats{grid-template-columns:repeat(2,1fr);bottom:16px}.stat{padding:8px 15px}.stat:nth-child(2){border:0}.business-grid{grid-template-columns:repeat(2,1fr)}.about-grid{gap:35px}.founder-panel{grid-template-columns:.7fr 1.3fr}}
-    @media(max-width:680px){.container{width:min(100% - 34px,560px)}.nav{height:74px}.brand{min-width:0}.brand img{width:50px;height:50px}.brand-word{font-size:13px}.brand-word small{font-size:8px}.menu-toggle{display:block}.nav-cta{display:none}.nav-links{display:none;position:absolute;top:68px;left:17px;right:17px;padding:15px;border:1px solid var(--line);border-radius:16px;background:#041629f5;backdrop-filter:blur(18px);flex-direction:column;align-items:stretch;gap:3px}.nav-links.open{display:flex}.nav-links a{padding:12px}.hero{min-height:850px;align-items:flex-start}.hero:before{background:linear-gradient(180deg,rgba(2,12,24,.98) 0%,rgba(2,14,28,.88) 38%,rgba(2,14,28,.28) 72%,#020b16 100%),url('assets/hero-7elvant.png') 61% center/auto 100% no-repeat}.hero-inner{padding-top:125px;padding-bottom:175px}.hero h1{font-size:43px;letter-spacing:-2px}.hero-copy{font-size:13px;max-width:390px}.hero-stats{bottom:12px;gap:4px}.stat{gap:8px;padding:8px 4px;border:0}.stat-icon{font-size:18px}.stat strong{font-size:16px}.stat span{font-size:9px}.hero-actions{gap:9px}.hero-actions a{font-size:11px;padding:12px 13px}.hero-badge{font-size:9px;letter-spacing:1px}.welcome-inner{align-items:flex-start;flex-direction:column}.voice-control{align-self:flex-start}section{padding:70px 0}.about-grid,.contact-panel,.founder-panel{grid-template-columns:1fr}.about-visual{min-height:270px;order:2}.about-visual:before{font-size:220px}.business-grid{grid-template-columns:1fr}.business-card{min-height:340px}.business-image{height:195px}.values-grid{grid-template-columns:1fr}.section-head{display:block}.section-head>.outline-btn{margin-top:15px}.contact-panel{padding:24px 18px;gap:25px}.founder-panel{padding:19px}.founder-mark{min-height:220px}.gate-card{padding:28px 19px}.gate-input{flex-direction:column}.gate-input button{width:100%}.footer-inner{padding:18px 0;align-items:flex-start;flex-direction:column;justify-content:center;gap:9px}#welcomeToast{left:15px;right:15px;bottom:15px;width:auto}}
-    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+   :root {
+  --bg:#020b16;
+  --navy:#041426;
+  --navy2:#08213b;
+  --blue:#078cff;
+  --cyan:#20c7ff;
+  --white:#f5f9ff;
+  --muted:#a9bbce;
+  --line:rgba(143,196,235,.18);
+  --glass:rgba(5,22,40,.78);
+  --gold:#e9bd78;
+  --radius:22px}
+
+    * {
+  box-sizing:border-box}
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:92px}
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--white);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden}
+
+a {
+  color:inherit;
+  text-decoration:none}
+
+button,input,textarea,select {
+  font:inherit}
+
+button {
+  cursor:pointer}
+
+.container {
+  width:min(1220px,calc(100% - 48px));
+  margin:auto}
+
+    #introGate {
+  position:fixed;
+  inset:0;
+  z-index:3000;
+  display:grid;
+  place-items:center;
+  padding:20px;
+  background:radial-gradient(ellipse at 50% 15%,#07518a 0,transparent 40%),linear-gradient(145deg,#010711,#061b32 58%,#010711);
+  transition:opacity .65s,visibility .65s}
+
+#introGate.hide {
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none}
+
+.gate-card {
+  width:min(510px,100%);
+  padding:34px 30px;
+  text-align:center;
+  border:1px solid #168bd177;
+  border-radius:28px;
+  background:linear-gradient(145deg,rgba(7,30,52,.96),rgba(2,12,24,.96));
+  box-shadow:0 28px 100px #000b,0 0 65px #008cff22;
+  backdrop-filter:blur(22px);
+  animation:rise .8s both}
+
+.gate-logo {
+  width:118px;
+  height:118px;
+  object-fit:contain;
+  margin-bottom:12px;
+  filter:drop-shadow(0 0 18px #078cff55)}
+
+.eyebrow,.section-label {
+  font-size:10px;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  color:#72ceff;
+  font-weight:800}
+
+.gate-card h1 {
+  font:800 clamp(27px,5vw,39px)/1.13 Manrope,sans-serif;
+  margin:13px 0}
+
+.gate-card p {
+  color:var(--muted);
+  line-height:1.7;
+  margin:0 auto 22px;
+  max-width:390px}
+
+.gate-input {
+  display:flex;
+  gap:10px}
+
+.gate-input input {
+  min-width:0;
+  flex:1;
+  background:#03172b;
+  border:1px solid #315c7c;
+  color:white;
+  border-radius:13px;
+  padding:15px 16px;
+  outline:none}
+
+.gate-input input:focus,.contact-form input:focus,.contact-form textarea:focus {
+  border-color:var(--cyan);
+  box-shadow:0 0 0 3px #00aaff22}
+
+.gate-note {
+  font-size:11px!important;
+  margin:16px 0 0!important;
+  color:#7894ad!important}
+
+    .primary-btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  border:0;
+  border-radius:12px;
+  padding:14px 20px;
+  background:linear-gradient(105deg,#0878e8,#0abaff);
+  color:white;
+  font-weight:800;
+  box-shadow:0 9px 28px #008cff33;
+  transition:.25s}
+
+.primary-btn:hover {
+  transform:translateY(-3px);
+  box-shadow:0 14px 34px #008cff55}
+
+.outline-btn {
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  border:1px solid #18baff;
+  border-radius:12px;
+  padding:13px 19px;
+  font-weight:800;
+  background:#071a2b99;
+  transition:.25s}
+
+.outline-btn:hover {
+  background:#0b8fea22;
+  transform:translateY(-3px)}
+
+    header {
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  z-index:100}
+
+.nav {
+  height:92px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  min-width:104px}
+
+.brand img {
+  width:104px;
+  height:104px;
+  object-fit:contain;
+  filter:drop-shadow(0 0 12px #078cff33)}
+
+.brand-word {
+  font:800 17px Manrope,sans-serif;
+  letter-spacing:1px}
+
+.brand-word small {
+  display:block;
+  font:600 9px 'DM Sans';
+  letter-spacing:4px;
+  text-align:center;
+  margin-top:2px}
+
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:30px;
+  color:#e4edf7;
+  font-size:13px;
+  font-weight:700}
+
+.nav-links a {
+  position:relative;
+  padding:10px 0}
+
+.nav-links a:after {
+  content:'';
+  position:absolute;
+  bottom:2px;
+  left:0;
+  width:0;
+  height:2px;
+  background:var(--cyan);
+  box-shadow:0 0 12px var(--cyan);
+  transition:.25s}
+
+.nav-links a:hover:after,.nav-links a.active:after {
+  width:100%}
+
+.nav-cta {
+  border:1px solid var(--cyan);
+  border-radius:30px;
+  padding:12px 18px;
+  font-size:12px;
+  font-weight:800;
+  box-shadow:0 0 20px #00aaff1c;
+  transition:.25s;
+  white-space:nowrap}
+
+.nav-cta:hover {
+  background:#078cff}
+
+.menu-toggle {
+  display:none;
+  background:#061a2caa;
+  border:1px solid var(--line);
+  color:white;
+  border-radius:10px;
+  padding:9px 12px;
+  font-size:20px}
+
+    .hero {
+  position:relative;
+  min-height:790px;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+  background:#041426;
+  isolation:isolate}
+
+.hero:before {
+  content:'';
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  background:linear-gradient(90deg,rgba(1,10,20,.98) 0%,rgba(2,14,28,.9) 34%,rgba(2,14,28,.26) 68%,rgba(2,14,28,.08) 100%),linear-gradient(0deg,#020b16 0%,transparent 26%),url('assets/hero-7elvant.png') center right/cover no-repeat;
+  transform:scale(1.025);
+  animation:heroReveal 1.5s ease-out both}
+
+.hero:after {
+  content:'';
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:radial-gradient(ellipse at 72% 43%,#078cff18,transparent 38%),linear-gradient(180deg,#020b1633,transparent 30%,#020b1644);
+  pointer-events:none}
+
+.hero-inner {
+  width:100%;
+  padding-top:115px;
+  padding-bottom:150px}
+
+.hero-content {
+  max-width:660px;
+  position:relative;
+  z-index:2}
+
+.hero-kicker {
+  letter-spacing:6px;
+  text-transform:uppercase;
+  font-size:11px;
+  color:#b9d5ed;
+  font-weight:800}
+
+.hero h1 {
+  font:800 clamp(44px,6.1vw,78px)/1.04 Manrope,sans-serif;
+  letter-spacing:-3px;
+  margin:19px 0 22px;
+  text-shadow:0 5px 35px #0008}
+
+.hero h1 span {
+  color:var(--blue);
+  text-shadow:0 0 28px #008cff55}
+
+.hero-copy {
+  max-width:535px;
+  color:#d4e1ef;
+  font-size:16px;
+  line-height:1.8}
+
+.hero-actions {
+  display:flex;
+  gap:13px;
+  flex-wrap:wrap;
+  margin-top:30px}
+
+.hero-badge {
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  margin-top:25px;
+  color:#c8dced;
+  font-size:11px;
+  letter-spacing:1.4px;
+  text-transform:uppercase}
+
+.hero-badge:before {
+  content:'';
+  width:30px;
+  height:1px;
+  background:var(--cyan);
+  box-shadow:0 0 10px var(--cyan)}
+
+.hero-stats {
+  position:absolute;
+  z-index:3;
+  bottom:25px;
+  left:0;
+  right:0;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  padding-top:19px;
+  border-top:1px solid #b7d8f533}
+
+.stat {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:8px 22px;
+  border-right:1px solid #b7d8f533}
+
+.stat:first-child {
+  padding-left:0}
+
+.stat:last-child {
+  border:0}
+
+.stat-icon {
+  font-size:25px;
+  color:#e9f6ff}
+
+.stat strong {
+  display:block;
+  font:800 21px Manrope}
+
+.stat span {
+  font-size:11px;
+  color:#bdcfe0}
+
+    .personal-welcome {
+  display:none;
+  padding:17px 0;
+  background:linear-gradient(90deg,#06213a,#07345a,#06213a);
+  border-top:1px solid #168bd144;
+  border-bottom:1px solid #168bd144}
+
+.personal-welcome.show {
+  display:block}
+
+.welcome-inner {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px}
+
+.personal-welcome strong {
+  font:800 17px Manrope}
+
+.personal-welcome p {
+  margin:4px 0 0;
+  color:#b8cde0;
+  font-size:12px}
+
+.voice-control {
+  border:1px solid #4ebfff;
+  background:#08223a;
+  color:#dff5ff;
+  border-radius:30px;
+  padding:9px 14px;
+  font-size:11px;
+  font-weight:800;
+  white-space:nowrap}
+
+    section {
+  padding:96px 0;
+  position:relative}
+
+.section-title {
+  font:800 clamp(30px,4vw,48px)/1.15 Manrope;
+  margin:14px 0 16px;
+  letter-spacing:-1.5px}
+
+.section-copy {
+  color:var(--muted);
+  line-height:1.85;
+  max-width:680px;
+  font-size:14px}
+
+.about-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:60px;
+  align-items:center}
+
+.about-visual {
+  min-height:390px;
+  border:1px solid #1b4a70;
+  border-radius:26px;
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(145deg,#06182caa,#020914bb),url('assets/hero-7elvant.png') center/cover;
+  box-shadow:inset 0 0 65px #008cff12,0 30px 80px #0005;
+  transform-style:preserve-3d}
+
+.about-visual:before {
+  content:'7';
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  font:900 290px/1 Manrope;
+  color:transparent;
+  -webkit-text-stroke:2px #168ff8;
+  text-shadow:0 0 45px #008cff88;
+  transform:rotate(-8deg);
+  animation:float 6s ease-in-out infinite}
+
+.about-visual:after {
+  content:'EXCELLENCE  •  LEADERSHIP  •  VISION';
+  position:absolute;
+  bottom:27px;
+  left:0;
+  right:0;
+  text-align:center;
+  letter-spacing:2px;
+  font-size:9px;
+  color:#a9dfff}
+
+.about-pill {
+  position:absolute;
+  z-index:2;
+  top:24px;
+  left:24px;
+  border:1px solid #2c8bcb;
+  border-radius:30px;
+  padding:9px 13px;
+  color:#aee2ff;
+  font-size:10px;
+  background:#06182dcc}
+
+.orbit {
+  position:absolute;
+  width:230px;
+  height:230px;
+  border:1px solid #23aaff55;
+  border-radius:50%;
+  left:50%;
+  top:47%;
+  transform:translate(-50%,-50%) rotateX(67deg);
+  box-shadow:0 0 30px #078cff22}
+
+    .businesses {
+  background:linear-gradient(180deg,#041426,#061a2e 50%,#041426)}
+
+.section-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:25px;
+  margin-bottom:35px}
+
+.business-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:19px}
+
+.business-card {
+  min-height:360px;
+  border:1px solid var(--line);
+  border-radius:20px;
+  background:linear-gradient(145deg,#0a2540,#071629);
+  position:relative;
+  overflow:hidden;
+  transition:.35s;
+  transform-style:preserve-3d}
+
+.business-card:hover {
+  transform:translateY(-8px) rotateX(1deg);
+  border-color:#168fe0;
+  box-shadow:0 22px 50px #0005,0 0 28px #078cff13}
+
+.business-image {
+  height:185px;
+  position:relative;
+  overflow:hidden;
+  background:#071629}
+
+.business-image img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform .65s}
+
+.business-card:hover .business-image img {
+  transform:scale(1.07)}
+
+.business-image:after {
+  content:'';
+  position:absolute;
+  inset:35% 0 0;
+  background:linear-gradient(transparent,#071629)}
+
+.business-body {
+  padding:0 23px 24px;
+  position:relative;
+  margin-top:-4px}
+
+.card-number {
+  color:#46baff;
+  font:800 10px Manrope;
+  letter-spacing:2px}
+
+.business-card h3 {
+  font:800 18px/1.3 Manrope;
+  margin:11px 0 9px}
+
+.business-card p {
+  color:#a9bbce;
+  line-height:1.7;
+  font-size:12px;
+  margin:0 0 15px}
+
+.card-arrow {
+  position:absolute;
+  right:23px;
+  bottom:19px;
+  color:#42baff;
+  font-size:21px}
+
+.sub-ventures {
+  margin-top:26px;
+  padding:23px;
+  border:1px solid #1c527a;
+  border-radius:18px;
+  background:linear-gradient(110deg,#08213a,#06172a)}
+
+.sub-ventures h3 {
+  font:800 15px Manrope;
+  margin:0 0 13px}
+
+.sub-venture-list {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px}
+
+.sub-venture-list span {
+  border:1px solid #275779;
+  border-radius:30px;
+  padding:9px 13px;
+  color:#d7e9f7;
+  font-size:11px;
+  background:#06172a}
+
+.business-footnote {
+  margin-top:20px;
+  color:#7794ad;
+  font-size:11px;
+  line-height:1.7}
+
+    .values-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin-top:32px}
+
+.value {
+  padding:25px;
+  border:1px solid var(--line);
+  border-radius:17px;
+  background:linear-gradient(145deg,#09233c,#061426);
+  transition:.3s}
+
+.value:hover {
+  border-color:#168fe0;
+  transform:translateY(-5px)}
+
+.value h3 {
+  font:800 16px Manrope;
+  margin:0 0 9px}
+
+.value p {
+  font-size:12px;
+  color:#9fb5ca;
+  line-height:1.7;
+  margin:0}
+
+    .founder {
+  background:linear-gradient(180deg,#041426,#061b30)}
+
+.founder-panel {
+  display:grid;
+  grid-template-columns:.8fr 1.2fr;
+  gap:36px;
+  align-items:center;
+  padding:30px;
+  border:1px solid var(--line);
+  border-radius:24px;
+  background:linear-gradient(120deg,#08223b,#041426)}
+
+.founder-mark {
+  min-height:270px;
+  border-radius:18px;
+  background:linear-gradient(145deg,#092d4c,#020b16);
+  display:grid;
+  place-items:center;
+  position:relative;
+  overflow:hidden}
+
+.founder-mark img {
+  width:150px;
+  height:150px;
+  object-fit:contain;
+  filter:drop-shadow(0 0 20px #078cff44)}
+
+.founder-mark:after {
+  content:'LEADERSHIP • VISION • TRANSFORMATION';
+  position:absolute;
+  bottom:18px;
+  font-size:9px;
+  letter-spacing:1.5px;
+  color:#8ccfff}
+
+.founder-panel h2 {
+  font:800 clamp(27px,3.3vw,40px)/1.15 Manrope;
+  margin:12px 0}
+
+.founder-panel p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8}
+
+.founder-role {
+  font-size:10px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:#55c2ff;
+  font-weight:800}
+
+    .contact {
+  background:radial-gradient(ellipse at 75% 45%,#07518a22,transparent 42%),#020b16}
+
+.contact-panel {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:55px;
+  padding:42px;
+  border:1px solid #1b4b70;
+  border-radius:25px;
+  background:linear-gradient(125deg,#08233dcc,#041426ee);
+  box-shadow:0 25px 70px #0004}
+
+.contact-links {
+  display:grid;
+  gap:10px;
+  margin-top:27px}
+
+.contact-link {
+  display:block;
+  padding:14px 16px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:#061a2c}
+
+.contact-link span {
+  display:block;
+  color:#65c8ff;
+  font-size:9px;
+  letter-spacing:2px;
+  margin-bottom:5px}
+
+.contact-link strong {
+  font-size:13px}
+
+.contact-form {
+  display:grid;
+  gap:12px;
+  align-content:center}
+
+.contact-form input,.contact-form textarea {
+  width:100%;
+  border:1px solid #31516c;
+  background:#06182a;
+  color:white;
+  border-radius:11px;
+  padding:14px 15px;
+  outline:none}
+
+.contact-form textarea {
+  min-height:115px;
+  resize:vertical}
+
+.form-hint {
+  font-size:10px;
+  color:#829db5;
+  line-height:1.5}
+
+.footer-inner {
+  min-height:110px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  border-top:1px solid var(--line)}
+
+.footer-brand {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font:800 13px Manrope;
+  letter-spacing:1px}
+
+.footer-brand img {
+  width:56px;
+  height:56px;
+  object-fit:contain}
+
+.footer-inner>span {
+  font-size:11px;
+  color:#829bb2}
+
+.to-top {
+  width:38px;
+  height:38px;
+  border:1px solid #2c6a92;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:#8bd9ff}
+
+#welcomeToast {
+  position:fixed;
+  z-index:1500;
+  right:22px;
+  bottom:22px;
+  width:min(420px,calc(100% - 44px));
+  padding:17px 19px;
+  border:1px solid #238ec8;
+  border-radius:15px;
+  background:#061c30ed;
+  box-shadow:0 15px 45px #0008;
+  opacity:0;
+  transform:translateY(18px);
+  pointer-events:none;
+  transition:.35s}
+
+#welcomeToast.show {
+  opacity:1;
+  transform:translateY(0)}
+
+#welcomeToast strong,#welcomeToast span {
+  display:block}
+
+#welcomeToast strong {
+  font:800 14px Manrope;
+  margin-bottom:5px}
+
+#welcomeToast span {
+  font-size:11px;
+  color:#a9c1d6;
+  line-height:1.6}
+
+.reveal {
+  opacity:0;
+  transform:translateY(22px);
+  transition:opacity .7s,transform .7s}
+
+.reveal.visible {
+  opacity:1;
+  transform:none}
+
+    @keyframes rise {
+  from {
+  opacity:0;
+  transform:translateY(20px) scale(.98)}
+
+to {
+  opacity:1;
+  transform:none}
+
+}
+
+@keyframes heroReveal {
+  from {
+  opacity:.45;
+  transform:scale(1.07)}
+
+to {
+  opacity:1;
+  transform:scale(1.025)}
+
+}
+
+@keyframes float {
+  0%,100% {
+  transform:translateY(0) rotate(-8deg)}
+
+50% {
+  transform:translateY(-12px) rotate(-5deg)}
+
+}
+
+    @media(max-width:950px) {
+  .nav-links {
+  gap:17px}
+
+.hero {
+  min-height:760px}
+
+.hero-content {
+  max-width:570px}
+
+.hero-stats {
+  grid-template-columns:repeat(2,1fr);
+  bottom:16px}
+
+.stat {
+  padding:8px 15px}
+
+.stat:nth-child(2) {
+  border:0}
+
+.business-grid {
+  grid-template-columns:repeat(2,1fr)}
+
+.about-grid {
+  gap:35px}
+
+}
+
+    @media(max-width:680px) {
+  .container {
+  width:min(100% - 34px,560px)}
+
+.nav {
+  height:74px}
+
+.brand {
+  min-width:0}
+
+.brand img {
+  width:78px;
+  height:78px}
+
+.brand-word {
+  font-size:13px}
+
+.brand-word small {
+  font-size:8px}
+
+.menu-toggle {
+  display:block}
+
+.nav-cta {
+  display:none}
+
+.nav-links {
+  display:none;
+  position:absolute;
+  top:68px;
+  left:17px;
+  right:17px;
+  padding:15px;
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:#041629f5;
+  backdrop-filter:blur(18px);
+  flex-direction:column;
+  align-items:stretch;
+  gap:3px}
+
+.nav-links.open {
+  display:flex}
+
+.nav-links a {
+  padding:12px}
+
+.hero {
+  min-height:850px;
+  align-items:flex-start}
+
+.hero:before {
+  background:linear-gradient(180deg,rgba(2,12,24,.98) 0%,rgba(2,14,28,.88) 38%,rgba(2,14,28,.28) 72%,#020b16 100%),url('assets/hero-7elvant.png') 61% center/auto 100% no-repeat}
+
+.hero-inner {
+  padding-top:125px;
+  padding-bottom:175px}
+
+.hero h1 {
+  font-size:43px;
+  letter-spacing:-2px}
+
+.hero-copy {
+  font-size:13px;
+  max-width:390px}
+
+.hero-stats {
+  bottom:12px;
+  gap:4px}
+
+.stat {
+  gap:8px;
+  padding:8px 4px;
+  border:0}
+
+.stat-icon {
+  font-size:18px}
+
+.stat strong {
+  font-size:16px}
+
+.stat span {
+  font-size:9px}
+
+.hero-actions {
+  gap:9px}
+
+.hero-actions a {
+  font-size:11px;
+  padding:12px 13px}
+
+.hero-badge {
+  font-size:9px;
+  letter-spacing:1px}
+
+.welcome-inner {
+  align-items:flex-start;
+  flex-direction:column}
+
+.voice-control {
+  align-self:flex-start}
+
+section {
+  padding:70px 0}
+
+.about-grid,.contact-panel {
+  grid-template-columns:1fr}
+
+.about-visual {
+  min-height:270px;
+  order:2}
+
+.about-visual:before {
+  font-size:220px}
+
+.business-grid {
+  grid-template-columns:1fr}
+
+.business-card {
+  min-height:340px}
+
+.business-image {
+  height:195px}
+
+.values-grid {
+  grid-template-columns:1fr}
+
+.section-head {
+  display:block}
+
+.section-head>.outline-btn {
+  margin-top:15px}
+
+.contact-panel {
+  padding:24px 18px;
+  gap:25px}
+
+.gate-card {
+  padding:28px 19px}
+
+.gate-input {
+  flex-direction:column}
+
+.gate-input button {
+  width:100%}
+
+.footer-inner {
+  padding:18px 0;
+  align-items:flex-start;
+  flex-direction:column;
+  justify-content:center;
+  gap:9px}
+
+#welcomeToast {
+  left:15px;
+  right:15px;
+  bottom:15px;
+  width:auto}
+
+}
+
+    @media(prefers-reduced-motion:reduce) {
+  *,*:before,*:after {
+  scroll-behavior:auto!important;
+  animation-duration:.01ms!important;
+  animation-iteration-count:1!important;
+  transition-duration:.01ms!important}
+
+.reveal {
+  opacity:1;
+  transform:none}
+
+}
+
+    /* Business detail panels and structured company hierarchy */
+    .card-details-button  {
+  
+      display: inline-flex;
+  
+      align-items: center;
+  
+      justify-content: space-between;
+  
+      gap: 16px;
+  
+      min-width: 190px;
+  
+      border: 1px solid rgba(49, 174, 244, .48);
+  
+      border-radius: 999px;
+  
+      padding: 10px 14px;
+  
+      color: #eaf7ff;
+  
+      background: rgba(4, 30, 52, .82);
+  
+      font-size: 11px;
+  
+      font-weight: 800;
+  
+      transition: background .25s ease, border-color .25s ease, transform .25s ease;
+  
+    }
+
+    .card-details-button span  {
+  
+      color: var(--cyan);
+  
+      font-size: 16px;
+  
+    }
+
+    .card-details-button:hover,
+    .card-details-button[aria-expanded="true"]  {
+  
+      border-color: var(--cyan);
+  
+      background: rgba(0, 132, 220, .2);
+  
+      transform: translateY(-2px);
+  
+    }
+
+    .business-detail-stack  {
+  
+      margin-top: 24px;
+  
+      scroll-margin-top: 105px;
+  
+    }
+
+    .business-detail-panel  {
+  
+      padding: clamp(22px, 4vw, 38px);
+  
+      border: 1px solid rgba(47, 164, 230, .35);
+  
+      border-radius: 24px;
+  
+      background: linear-gradient(135deg, rgba(7, 35, 59, .97), rgba(3, 16, 31, .98));
+  
+      box-shadow: 0 25px 65px rgba(0, 0, 0, .25), inset 0 1px rgba(255,255,255,.04);
+  
+      animation: detailReveal .4s ease both;
+  
+    }
+
+    .business-detail-panel[hidden]  {
+  
+      display: none;
+  
+    }
+
+    .detail-heading  {
+  
+      display: flex;
+  
+      align-items: flex-start;
+  
+      justify-content: space-between;
+  
+      gap: 24px;
+  
+      margin-bottom: 25px;
+  
+    }
+
+    .detail-heading h3  {
+  
+      max-width: 760px;
+  
+      margin: 10px 0 10px;
+  
+      font: 800 clamp(23px, 3vw, 35px)/1.2 Manrope, sans-serif;
+  
+    }
+
+    .detail-heading p  {
+  
+      max-width: 760px;
+  
+      margin: 0;
+  
+      color: var(--muted);
+  
+      font-size: 13px;
+  
+      line-height: 1.8;
+  
+    }
+
+    .detail-close  {
+  
+      flex: 0 0 auto;
+  
+      width: 38px;
+  
+      height: 38px;
+  
+      border: 1px solid var(--line);
+  
+      border-radius: 50%;
+  
+      color: white;
+  
+      background: rgba(255,255,255,.04);
+  
+      font-size: 24px;
+  
+      line-height: 1;
+  
+    }
+
+    .detail-close:hover  {
+  
+      border-color: var(--cyan);
+  
+      color: var(--cyan);
+  
+    }
+
+    .subsidiary-grid  {
+  
+      display: grid;
+  
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+  
+      gap: 15px;
+  
+    }
+
+    .subsidiary-card  {
+  
+      min-height: 270px;
+  
+      padding: 22px;
+  
+      border: 1px solid rgba(126, 190, 231, .2);
+  
+      border-radius: 17px;
+  
+      background: linear-gradient(145deg, rgba(13, 47, 75, .85), rgba(4, 21, 38, .9));
+  
+    }
+
+    .subsidiary-index  {
+  
+      display: inline-block;
+  
+      margin-bottom: 15px;
+  
+      color: var(--cyan);
+  
+      font: 800 11px Manrope, sans-serif;
+  
+      letter-spacing: 2px;
+  
+    }
+
+    .subsidiary-card h4  {
+  
+      margin: 0 0 12px;
+  
+      font: 800 15px/1.4 Manrope, sans-serif;
+  
+    }
+
+    .subsidiary-card p,
+    .subsidiary-card li  {
+  
+      color: #aebfd0;
+  
+      font-size: 12px;
+  
+      line-height: 1.7;
+  
+    }
+
+    .subsidiary-card p  {
+  
+      margin: 0 0 12px;
+  
+    }
+
+    .subsidiary-card ul  {
+  
+      margin: 0;
+  
+      padding-left: 17px;
+  
+    }
+
+    .subsidiary-card li + li  {
+  
+      margin-top: 5px;
+  
+    }
+
+    .service-chip-list  {
+  
+      display: flex;
+  
+      flex-wrap: wrap;
+  
+      gap: 10px;
+  
+      margin: 20px 0 25px;
+  
+    }
+
+    .service-chip-list span  {
+  
+      display: inline-flex;
+  
+      align-items: center;
+  
+      min-height: 38px;
+  
+      padding: 9px 14px;
+  
+      border: 1px solid rgba(56, 174, 238, .3);
+  
+      border-radius: 999px;
+  
+      color: #dceeff;
+  
+      background: rgba(9, 47, 76, .65);
+  
+      font-size: 12px;
+  
+    }
+
+    .detail-enquiry-link  {
+  
+      display: inline-flex;
+  
+      align-items: center;
+  
+      margin-top: 22px;
+  
+      color: #64ceff;
+  
+      font-size: 12px;
+  
+      font-weight: 800;
+  
+    }
+
+    .detail-enquiry-link:hover  {
+  
+      color: white;
+  
+    }
+
+    .contact-form label  {
+  
+      display: block;
+  
+      margin: 3px 0 7px;
+  
+      color: #dceeff;
+  
+      font-size: 11px;
+  
+      font-weight: 800;
+  
+      letter-spacing: .3px;
+  
+    }
+
+    .contact-form input,
+    .contact-form select,
+    .contact-form textarea  {
+  
+      width: 100%;
+  
+      border: 1px solid rgba(126, 190, 231, .28);
+  
+      border-radius: 12px;
+  
+      padding: 14px 15px;
+  
+      color: #f5f9ff;
+  
+      background: rgba(2, 15, 29, .75);
+  
+      outline: none;
+  
+      transition: border-color .2s ease, box-shadow .2s ease;
+  
+    }
+
+    .contact-form input,
+    .contact-form select  {
+  
+      min-height: 49px;
+  
+    }
+
+    .contact-form select  {
+  
+      appearance: none;
+  
+      background-image: linear-gradient(45deg, transparent 50%, #75d4ff 50%), linear-gradient(135deg, #75d4ff 50%, transparent 50%);
+  
+      background-position: calc(100% - 19px) 21px, calc(100% - 14px) 21px;
+  
+      background-size: 5px 5px, 5px 5px;
+  
+      background-repeat: no-repeat;
+  
+      padding-right: 42px;
+  
+    }
+
+    .contact-form select option  {
+  
+      color: #f5f9ff;
+  
+      background: #061a2d;
+  
+    }
+
+    .contact-form textarea  {
+  
+      min-height: 120px;
+  
+      resize: vertical;
+  
+    }
+
+    .contact-form input + label,
+    .contact-form select + label,
+    .contact-form textarea + label  {
+  
+      margin-top: 15px;
+  
+    }
+
+    .conditional-field  {
+  
+      margin-top: 15px;
+  
+      animation: detailReveal .25s ease both;
+  
+    }
+
+    .conditional-field[hidden]  {
+  
+      display: none;
+  
+    }
+
+    .contact-form .primary-btn  {
+  
+      width: 100%;
+  
+      margin-top: 18px;
+  
+    }
+
+    @keyframes detailReveal  {
+  
+      from  {
+   opacity: 0;
+   transform: translateY(12px);
+   }
+
+      to  {
+   opacity: 1;
+   transform: translateY(0);
+   }
+
+    }
   </style>
-</head>
-<body>
-  <div id="introGate" aria-modal="true" role="dialog" aria-labelledby="gateTitle">
-    <div class="gate-card">
-      <img class="gate-logo" src="assets/7elvant-logo.png" alt="7ELVANT GROUP logo">
-      <div class="eyebrow">Where Ambition Meets Opportunity</div>
-      <h1 id="gateTitle">Welcome to 7ELVANT GROUP</h1>
-      <p>Before you explore our world, may we know your name? We would love to welcome you personally.</p>
-      <form class="gate-input" id="visitorForm"><input id="visitorName" type="text" placeholder="Enter your name" maxlength="60" autocomplete="name" required aria-label="Your name"><button class="primary-btn" type="submit">Enter Website&nbsp; ↗</button></form>
-      <p class="gate-note">Your name is used only to personalise your visit on this device.</p>
+ </head>
+ <body>
+  <!-- Keep the assets folder beside index.html when publishing to GitHub Pages. -->
+  <div aria-labelledby="gateTitle" aria-modal="true" id="introGate" role="dialog">
+   <div class="gate-card">
+    <img alt="7ELVANT GROUP logo" class="gate-logo" src="assets/7elvant-logo.png"/>
+    <div class="eyebrow">
+     Where Ambition Meets Opportunity
     </div>
+    <h1 id="gateTitle">
+     Welcome to 7ELVANT GROUP
+    </h1>
+    <p>
+     Before you explore our world, may we know your name? We would love to welcome you personally.
+    </p>
+    <form class="gate-input" id="visitorForm">
+     <input aria-label="Your name" autocomplete="name" id="visitorName" maxlength="60" placeholder="Enter your name" required="" type="text"/>
+     <button class="primary-btn" type="submit">
+      Enter Website&nbsp; &nearrow;
+     </button>
+    </form>
+    <p class="gate-note">
+     Your name is used only to personalise your visit on this device.
+    </p>
+   </div>
   </div>
-
-  <header><div class="container nav">
-    <a class="brand" href="#home" aria-label="7ELVANT GROUP home"><img src="assets/7elvant-logo.png" alt="7ELVANT GROUP logo"><span class="brand-word">7ELVANT<small>GROUP</small></span></a>
-    <nav class="nav-links" id="navLinks" aria-label="Main navigation"><a class="active" href="#home">Home</a><a href="#about">About</a><a href="#businesses">Businesses</a><a href="#values">Our Values</a><a href="#contact">Contact</a></nav>
-    <a class="nav-cta" href="#contact">Partner With Us&nbsp; ↗</a><button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-  </div></header>
-
+  <header>
+   <div class="container nav">
+    <a aria-label="7ELVANT GROUP home" class="brand" href="#home">
+     <img alt="7ELVANT GROUP complete corporate logo" src="assets/7elvant-logo.png"/>
+    </a>
+    <nav aria-label="Main navigation" class="nav-links" id="navLinks">
+     <a class="active" href="#home">
+      Home
+     </a>
+     <a href="#about">
+      About
+     </a>
+     <a href="#businesses">
+      Businesses
+     </a>
+     <a href="#values">
+      Our Values
+     </a>
+     <a href="#contact">
+      Contact
+     </a>
+    </nav>
+    <a class="nav-cta" href="#contact">
+     Partner With Us&nbsp; &nearrow;
+    </a>
+    <button aria-expanded="false" aria-label="Toggle navigation" class="menu-toggle" id="menuToggle">
+     ☰
+    </button>
+   </div>
+  </header>
   <main>
-    <section class="hero" id="home"><div class="container hero-inner"><div class="hero-content">
-      <div class="hero-kicker">A VISION FOR WHAT'S NEXT</div>
-      <h1>Where Ambition<br>Meets <span>Opportunity.</span></h1>
-      <p class="hero-copy">A diversified business group bringing ideas, people and capabilities together across real estate, construction, interiors, business solutions, technology and community initiatives — creating opportunities and building ventures with purpose.</p>
-      <div class="hero-actions"><a class="primary-btn" href="#businesses">Explore Our Businesses&nbsp; →</a><a class="outline-btn" href="#about">Discover Our Story&nbsp; ↗</a></div>
-      <div class="hero-badge">One group. Multiple possibilities.</div>
-    </div></div>
-      <div class="container hero-stats"><div class="stat"><div class="stat-icon">◇</div><div><strong>6</strong><span>Core Ventures</span></div></div><div class="stat"><div class="stat-icon">♙</div><div><strong>Growing</strong><span>People & Partnerships</span></div></div><div class="stat"><div class="stat-icon">▥</div><div><strong>Multiple</strong><span>Projects & Initiatives</span></div></div><div class="stat"><div class="stat-icon">⌖</div><div><strong>Mangalore</strong><span>Headquartered in India</span></div></div></div>
-    </section>
-
-    <div class="personal-welcome" id="personalWelcome" aria-live="polite"><div class="container welcome-inner"><div><strong id="personalWelcomeTitle">Welcome to 7ELVANT GROUP</strong><p>Explore our website and tell us your requirement. We look forward to connecting with you.</p></div><button class="voice-control" id="speakAgain" type="button">🔊 Hear welcome again</button></div></div>
-
-    <section id="about"><div class="container about-grid"><div class="reveal"><div class="section-label">Who We Are</div><h2 class="section-title">Ambition deserves<br>a place to grow.</h2><p class="section-copy">7ELVANT GROUP is built around a simple belief: people with ambition should be able to discover the right opportunities to make meaningful things happen. We bring ideas, people and business capabilities together to build ventures with purpose.</p><p class="section-copy">Our approach is guided by excellence, leadership, vision, advancement, new opportunities and transformation — the values represented by the 7ELVANT name.</p><a class="outline-btn" href="#businesses" style="margin-top:16px">Explore the Group&nbsp; →</a></div><div class="about-visual reveal"><div class="about-pill">ONE VISION. MANY POSSIBILITIES.</div><div class="orbit"></div></div></div></section>
-
-    <section class="businesses" id="businesses"><div class="container">
-      <div class="section-head reveal"><div><div class="section-label">Our Ecosystem</div><h2 class="section-title">Businesses built<br>around possibility.</h2><p class="section-copy">A connected ecosystem of ventures, each with a clear role and a shared ambition to create lasting value.</p></div><a class="outline-btn" href="#contact">Work With Us&nbsp; ↗</a></div>
-      <div class="business-grid">
-        <article class="business-card reveal"><div class="business-image"><img src="assets/tbd-real-estate.jpg" alt="Contemporary residential development at dusk" loading="lazy"></div><div class="business-body"><div class="card-number">01 / DEVELOPMENT & REAL ESTATE</div><h3>TBD GROUP</h3><p>A development-focused group building places, property opportunities and long-term value through construction and real estate.</p><div class="card-arrow">↗</div></div></article>
-        <article class="business-card reveal"><div class="business-image"><img src="assets/aureliv-interiors.jpg" alt="Premium contemporary interior design" loading="lazy"></div><div class="business-body"><div class="card-number">02 / INTERIOR DESIGN</div><h3>AURELIV INTERIORS.DESIGN</h3><p>Thoughtful interior design that brings together refined aesthetics, functionality and carefully considered spaces.</p><div class="card-arrow">↗</div></div></article>
-        <article class="business-card reveal"><div class="business-image"><img src="assets/coreva-technology.jpg" alt="Technology and digital systems workspace" loading="lazy"></div><div class="business-body"><div class="card-number">03 / BUSINESS SOLUTIONS</div><h3>COREVA BUSINESS SOLUTIONS</h3><p>Practical business solutions that help organisations plan, coordinate and manage their operations across key business areas.</p><div class="card-arrow">↗</div></div></article>
-        <article class="business-card reveal"><div class="business-image"><img src="assets/coreva-technology.jpg" alt="Digital technology workspace" loading="lazy"></div><div class="business-body"><div class="card-number">04 / DIGITAL & TECHNOLOGY</div><h3>VELORA DIGITAL</h3><p>Websites, applications, AI systems, software and digital experiences designed around each client's requirements.</p><div class="card-arrow">↗</div></div></article>
-        <article class="business-card reveal"><div class="business-image"><img src="assets/velora-tap.jpg" alt="NFC card being tapped on a smartphone" loading="lazy"></div><div class="business-body"><div class="card-number">05 / NFC & DIGITAL IDENTITY</div><h3>VELORA TAP</h3><p>Smart NFC business cards, digital identity profiles, staff ID systems and connected attendance experiences.</p><div class="card-arrow">↗</div></div></article>
-        <article class="business-card reveal"><div class="business-image"><img src="assets/rijal-al-fajr.jpg" alt="Young participants walking toward a mosque at sunrise" loading="lazy"></div><div class="business-body"><div class="card-number">06 / COMMUNITY INITIATIVE</div><h3>RIJAL AL-FAJR</h3><p>A community initiative encouraging young boys to attend Fajr prayer in congregation, supported by a dedicated digital platform.</p><div class="card-arrow">↗</div></div></article>
+   <section class="hero" id="home">
+    <div class="container hero-inner">
+     <div class="hero-content">
+      <div class="hero-kicker">
+       A VISION FOR WHAT'S NEXT
       </div>
-      <div class="sub-ventures reveal"><h3>Under TBD GROUP</h3><div class="sub-venture-list"><span>TBD BUILDERS & DEVELOPERS</span><span>SR PRIME PROPERTIES & REAL ESTATE DEVELOPERS</span><span>Construction</span><span>Property Development</span></div></div>
-      <p class="business-footnote">Our group ecosystem continues to evolve as new ideas, collaborations and ventures take shape.</p>
-    </div></section>
-
-    <section id="values"><div class="container"><div class="section-label reveal">What 7ELVANT Stands For</div><h2 class="section-title reveal">A name with a forward vision.</h2><p class="section-copy reveal">The spirit behind 7ELVANT is reflected in the values that guide how we build, lead and move forward.</p><div class="values-grid">
-      <div class="value reveal"><h3>Excellence</h3><p>We aim to deliver thoughtful work and meaningful standards in everything we build.</p></div><div class="value reveal"><h3>Leadership</h3><p>We take responsibility, bring people together and move ideas towards action.</p></div><div class="value reveal"><h3>Vision</h3><p>We look beyond today and work towards opportunities with long-term potential.</p></div><div class="value reveal"><h3>Advancement</h3><p>We keep learning, improving and moving forward with purpose.</p></div><div class="value reveal"><h3>New Opportunities</h3><p>We look for possibilities that connect ambition with real-world action.</p></div><div class="value reveal"><h3>Transformation</h3><p>We turn ideas into solutions that can make a positive difference.</p></div>
-    </div></div></section>
-
-    <section class="founder" id="leadership"><div class="container founder-panel reveal"><div class="founder-mark"><img src="assets/7elvant-logo.png" alt="7ELVANT GROUP emblem"></div><div><div class="founder-role">Founder & CEO</div><h2>Aboobakkar Fahiz</h2><p>Building ventures with a forward-looking mindset — connecting ambition with opportunities across development, business solutions, digital technology and community initiatives.</p><p>At 7ELVANT GROUP, the focus is on bringing ideas to life, creating meaningful partnerships and developing solutions that help people and businesses move forward.</p><a class="outline-btn" href="#contact">Connect with 7ELVANT GROUP&nbsp; ↗</a></div></div></section>
-
-    <section class="contact" id="contact"><div class="container contact-panel reveal"><div><div class="section-label">Start a Conversation</div><h2 class="section-title">Have an ambition?<br>Let's explore it.</h2><p class="section-copy">Tell us what you are looking to build, improve or achieve. Whether it is a business partnership, a service requirement or a new opportunity, our team would be glad to hear from you.</p><div class="contact-links"><a class="contact-link" id="phoneLink" href="#contact"><span>CALL / WHATSAPP</span><strong id="phoneDisplay">Contact number to be configured</strong></a><a class="contact-link" id="instagramLink" href="https://www.instagram.com/" target="_blank" rel="noopener"><span>INSTAGRAM</span><strong>Follow 7ELVANT GROUP ↗</strong></a></div></div>
-      <form class="contact-form" id="contactForm"><input id="leadName" placeholder="Your name" autocomplete="name" required><input id="leadPhone" placeholder="Your phone number" inputmode="tel" required><input id="leadSubject" placeholder="What is your requirement?" required><textarea id="leadMessage" placeholder="Tell us a little more about your idea or requirement..."></textarea><button class="primary-btn" type="submit">Send Enquiry&nbsp; ↗</button><div class="form-hint">Your enquiry will open in WhatsApp with the details you enter.</div></form>
-    </div></section>
+      <h1>
+       Where Ambition
+       <br/>
+       Meets
+       <span>
+        Opportunity.
+       </span>
+      </h1>
+      <p class="hero-copy">
+       A diversified business group bringing ideas, people and capabilities together across real estate, construction, interiors, business solutions, technology and community initiatives &mdash; creating opportunities and building ventures with purpose.
+      </p>
+      <div class="hero-actions">
+       <a class="primary-btn" href="#businesses">
+        Explore Our Businesses&nbsp; &rarr;
+       </a>
+       <a class="outline-btn" href="#about">
+        Discover Our Story&nbsp; &nearrow;
+       </a>
+      </div>
+      <div class="hero-badge">
+       One group. Multiple possibilities.
+      </div>
+     </div>
+    </div>
+    <div class="container hero-stats">
+     <div class="stat">
+      <div class="stat-icon">
+       ◇
+      </div>
+      <div>
+       <strong>
+        5
+       </strong>
+       <span>
+        Group Companies & Initiatives
+       </span>
+      </div>
+     </div>
+     <div class="stat">
+      <div class="stat-icon">
+       ♙
+      </div>
+      <div>
+       <strong>
+        Growing
+       </strong>
+       <span>
+        People &amp; Partnerships
+       </span>
+      </div>
+     </div>
+     <div class="stat">
+      <div class="stat-icon">
+       ▥
+      </div>
+      <div>
+       <strong>
+        Multiple
+       </strong>
+       <span>
+        Projects &amp; Initiatives
+       </span>
+      </div>
+     </div>
+     <div class="stat">
+      <div class="stat-icon">
+       &target;
+      </div>
+      <div>
+       <strong>
+        Mangalore
+       </strong>
+       <span>
+        Headquartered in India
+       </span>
+      </div>
+     </div>
+    </div>
+   </section>
+   <div aria-live="polite" class="personal-welcome" id="personalWelcome">
+    <div class="container welcome-inner">
+     <div>
+      <strong id="personalWelcomeTitle">
+       Welcome to 7ELVANT GROUP
+      </strong>
+      <p>
+       Explore our website and tell us your requirement. We look forward to connecting with you.
+      </p>
+     </div>
+     <button class="voice-control" id="speakAgain" type="button">
+      🔊 Hear welcome again
+     </button>
+    </div>
+   </div>
+   <section id="about">
+    <div class="container about-grid">
+     <div class="reveal">
+      <div class="section-label">
+       Who We Are
+      </div>
+      <h2 class="section-title">
+       Ambition deserves
+       <br/>
+       a place to grow.
+      </h2>
+      <p class="section-copy">
+       7ELVANT GROUP is built around a simple belief: people with ambition should be able to discover the right opportunities to make meaningful things happen. We bring ideas, people and business capabilities together to build ventures with purpose.
+      </p>
+      <p class="section-copy">
+       Our approach is guided by excellence, leadership, vision, advancement, new opportunities and transformation &mdash; the values represented by the 7ELVANT name.
+      </p>
+      <a class="outline-btn" href="#businesses" style="margin-top:16px">
+       Explore the Group&nbsp; &rarr;
+      </a>
+     </div>
+     <div class="about-visual reveal">
+      <div class="about-pill">
+       ONE VISION. MANY POSSIBILITIES.
+      </div>
+      <div class="orbit">
+      </div>
+     </div>
+    </div>
+   </section>
+   <section class="businesses" id="businesses">
+    <div class="container">
+     <div class="section-head reveal">
+      <div>
+       <div class="section-label">
+        Our Ecosystem
+       </div>
+       <h2 class="section-title">
+        Businesses built
+        <br/>
+        around possibility.
+       </h2>
+       <p class="section-copy">
+        Explore the companies and initiatives within 7ELVANT GROUP. Select a business to understand what it does and the services it provides.
+       </p>
+      </div>
+      <a class="outline-btn" href="#contact">
+       Discuss Your Requirement&nbsp; &nearrow;
+      </a>
+     </div>
+     <div class="business-grid">
+      <article class="business-card business-card--parent reveal" data-business-card="tbd">
+       <div class="business-image">
+        <img alt="Premium real estate and property development" loading="lazy" src="assets/tbd-real-estate.jpg"/>
+       </div>
+       <div class="business-body">
+        <div class="card-number">
+         01 / GROUP COMPANY
+        </div>
+        <h3>
+         TBD GROUP
+        </h3>
+        <p>
+         A development and property ecosystem bringing together construction, real estate and interior design businesses.
+        </p>
+        <button aria-expanded="false" class="card-details-button" data-details-target="tbdDetails" type="button">
+         Explore TBD Group
+         <span>
+          &nearrow;
+         </span>
+        </button>
+       </div>
+      </article>
+      <article class="business-card reveal" data-business-card="coreva">
+       <div class="business-image">
+        <img alt="Business planning and management technology" loading="lazy" src="assets/coreva-technology.jpg"/>
+       </div>
+       <div class="business-body">
+        <div class="card-number">
+         02 / BUSINESS SOLUTIONS
+        </div>
+        <h3>
+         COREVA BUSINESS SOLUTIONS
+        </h3>
+        <p>
+         Business planning, operational support and practical solutions that help organisations manage and grow.
+        </p>
+        <button aria-expanded="false" class="card-details-button" data-details-target="corevaDetails" type="button">
+         Explore Coreva
+         <span>
+          &nearrow;
+         </span>
+        </button>
+       </div>
+      </article>
+      <article class="business-card reveal" data-business-card="velora-digital">
+       <div class="business-image">
+        <img alt="Digital products, web development and technology" loading="lazy" src="assets/coreva-technology.jpg"/>
+       </div>
+       <div class="business-body">
+        <div class="card-number">
+         03 / DIGITAL &amp; TECHNOLOGY
+        </div>
+        <h3>
+         VELORA DIGITAL
+        </h3>
+        <p>
+         Websites, applications, AI systems, software and digital experiences built around business requirements.
+        </p>
+        <button aria-expanded="false" class="card-details-button" data-details-target="veloraDigitalDetails" type="button">
+         Explore Velora Digital
+         <span>
+          &nearrow;
+         </span>
+        </button>
+       </div>
+      </article>
+      <article class="business-card reveal" data-business-card="velora-tap">
+       <div class="business-image">
+        <img alt="NFC digital business card being tapped on a smartphone" loading="lazy" src="assets/velora-tap.jpg"/>
+       </div>
+       <div class="business-body">
+        <div class="card-number">
+         04 / NFC &amp; DIGITAL IDENTITY
+        </div>
+        <h3>
+         VELORA TAP
+        </h3>
+        <p>
+         Smart NFC business cards, digital identity, staff ID and connected attendance solutions.
+        </p>
+        <button aria-expanded="false" class="card-details-button" data-details-target="veloraTapDetails" type="button">
+         Explore Velora Tap
+         <span>
+          &nearrow;
+         </span>
+        </button>
+       </div>
+      </article>
+      <article class="business-card reveal" data-business-card="rijal">
+       <div class="business-image">
+        <img alt="Community youth initiative at dawn" loading="lazy" src="assets/rijal-al-fajr.jpg"/>
+       </div>
+       <div class="business-body">
+        <div class="card-number">
+         05 / COMMUNITY INITIATIVE
+        </div>
+        <h3>
+         RIJAL AL-FAJR
+        </h3>
+        <p>
+         A community initiative encouraging young boys to attend Fajr prayer in congregation, supported by a digital platform.
+        </p>
+        <button aria-expanded="false" class="card-details-button" data-details-target="rijalDetails" type="button">
+         Explore Rijal Al-Fajr
+         <span>
+          &nearrow;
+         </span>
+        </button>
+       </div>
+      </article>
+     </div>
+     <div class="business-detail-stack" id="businessDetails">
+      <section aria-labelledby="tbdDetailsTitle" class="business-detail-panel" hidden="" id="tbdDetails">
+       <div class="detail-heading">
+        <div>
+         <div class="section-label">
+          01 / TBD GROUP
+         </div>
+         <h3 id="tbdDetailsTitle">
+          Three specialist companies. One development vision.
+         </h3>
+         <p>
+          TBD GROUP brings together property development, construction and interior design through three dedicated companies.
+         </p>
+        </div>
+        <button aria-label="Close TBD Group details" class="detail-close" type="button">
+         &times;
+        </button>
+       </div>
+       <div class="subsidiary-grid">
+        <article class="subsidiary-card">
+         <span class="subsidiary-index">
+          01
+         </span>
+         <h4>
+          TBD BUILDERS &amp; DEVELOPERS
+         </h4>
+         <p>
+          Construction and development services focused on creating reliable, functional and well-planned spaces.
+         </p>
+         <ul>
+          <li>
+           Residential construction
+          </li>
+          <li>
+           Commercial building development
+          </li>
+          <li>
+           Project planning and execution
+          </li>
+          <li>
+           Building and development enquiries
+          </li>
+         </ul>
+        </article>
+        <article class="subsidiary-card">
+         <span class="subsidiary-index">
+          02
+         </span>
+         <h4>
+          SR PRIME PROPERTIES AND REAL ESTATE DEVELOPERS
+         </h4>
+         <p>
+          Real estate and property development support for people seeking property opportunities and development partnerships.
+         </p>
+         <ul>
+          <li>
+           Property buying and selling enquiries
+          </li>
+          <li>
+           Real estate consultation
+          </li>
+          <li>
+           Property development opportunities
+          </li>
+          <li>
+           Investment and partnership enquiries
+          </li>
+         </ul>
+        </article>
+        <article class="subsidiary-card">
+         <span class="subsidiary-index">
+          03
+         </span>
+         <h4>
+          AURELIV INTERIOR DESIGNS
+         </h4>
+         <p>
+          Interior design solutions that combine thoughtful planning, practical functionality and refined aesthetics.
+         </p>
+         <ul>
+          <li>
+           Residential interior design
+          </li>
+          <li>
+           Commercial and office interiors
+          </li>
+          <li>
+           Space planning and design consultation
+          </li>
+          <li>
+           Interior execution enquiries
+          </li>
+         </ul>
+        </article>
+       </div>
+       <a class="detail-enquiry-link" data-prefill-company="tbd" href="#contact">
+        Enquire about TBD Group&nbsp; &nearrow;
+       </a>
+      </section>
+      <section aria-labelledby="corevaDetailsTitle" class="business-detail-panel" hidden="" id="corevaDetails">
+       <div class="detail-heading">
+        <div>
+         <div class="section-label">
+          02 / BUSINESS SOLUTIONS
+         </div>
+         <h3 id="corevaDetailsTitle">
+          COREVA BUSINESS SOLUTIONS
+         </h3>
+         <p>
+          Practical business support for planning, coordination, management and business growth.
+         </p>
+        </div>
+        <button aria-label="Close Coreva details" class="detail-close" type="button">
+         &times;
+        </button>
+       </div>
+       <div class="service-chip-list">
+        <span>
+         Business setup and planning
+        </span>
+        <span>
+         Business process improvement
+        </span>
+        <span>
+         Operations and management support
+        </span>
+        <span>
+         Business consulting
+        </span>
+        <span>
+         Project coordination
+        </span>
+        <span>
+         Growth and partnership solutions
+        </span>
+        <span>
+         Construction and real estate business support
+        </span>
+        <span>
+         Digital transformation planning
+        </span>
+       </div>
+       <a class="detail-enquiry-link" data-prefill-company="coreva" href="#contact">
+        Enquire about COREVA&nbsp; &nearrow;
+       </a>
+      </section>
+      <section aria-labelledby="veloraDigitalDetailsTitle" class="business-detail-panel" hidden="" id="veloraDigitalDetails">
+       <div class="detail-heading">
+        <div>
+         <div class="section-label">
+          03 / DIGITAL &amp; TECHNOLOGY
+         </div>
+         <h3 id="veloraDigitalDetailsTitle">
+          VELORA DIGITAL
+         </h3>
+         <p>
+          Digital systems and technology services designed around the real requirements of businesses, institutions and organisations.
+         </p>
+        </div>
+        <button aria-label="Close Velora Digital details" class="detail-close" type="button">
+         &times;
+        </button>
+       </div>
+       <div class="service-chip-list">
+        <span>
+         Website design and development
+        </span>
+        <span>
+         Web application development
+        </span>
+        <span>
+         Mobile application development
+        </span>
+        <span>
+         AI-powered systems and assistants
+        </span>
+        <span>
+         Business automation
+        </span>
+        <span>
+         Custom software and dashboards
+        </span>
+        <span>
+         E-commerce platforms
+        </span>
+        <span>
+         UI/UX and digital branding
+        </span>
+        <span>
+         3D design and motion visuals
+        </span>
+        <span>
+         Digital transformation solutions
+        </span>
+       </div>
+       <a class="detail-enquiry-link" data-prefill-company="velora-digital" href="#contact">
+        Enquire about VELORA DIGITAL&nbsp; &nearrow;
+       </a>
+      </section>
+      <section aria-labelledby="veloraTapDetailsTitle" class="business-detail-panel" hidden="" id="veloraTapDetails">
+       <div class="detail-heading">
+        <div>
+         <div class="section-label">
+          04 / NFC &amp; DIGITAL IDENTITY
+         </div>
+         <h3 id="veloraTapDetailsTitle">
+          VELORA TAP
+         </h3>
+         <p>
+          Connected identity and NFC solutions that make sharing, identification and attendance easier.
+         </p>
+        </div>
+        <button aria-label="Close Velora Tap details" class="detail-close" type="button">
+         &times;
+        </button>
+       </div>
+       <div class="service-chip-list">
+        <span>
+         NFC digital business cards
+        </span>
+        <span>
+         Digital profile pages
+        </span>
+        <span>
+         Staff and employee ID cards
+        </span>
+        <span>
+         NFC attendance systems
+        </span>
+        <span>
+         School and institution ID systems
+        </span>
+        <span>
+         QR identity and verification
+        </span>
+        <span>
+         Visitor and access workflows
+        </span>
+        <span>
+         Business dashboards and analytics
+        </span>
+       </div>
+       <a class="detail-enquiry-link" data-prefill-company="velora-tap" href="#contact">
+        Enquire about VELORA TAP&nbsp; &nearrow;
+       </a>
+      </section>
+      <section aria-labelledby="rijalDetailsTitle" class="business-detail-panel" hidden="" id="rijalDetails">
+       <div class="detail-heading">
+        <div>
+         <div class="section-label">
+          05 / COMMUNITY INITIATIVE
+         </div>
+         <h3 id="rijalDetailsTitle">
+          RIJAL AL-FAJR
+         </h3>
+         <p>
+          A community initiative supporting youth participation in congregational Fajr prayer through organised challenges and digital attendance support.
+         </p>
+        </div>
+        <button aria-label="Close Rijal Al-Fajr details" class="detail-close" type="button">
+         &times;
+        </button>
+       </div>
+       <div class="service-chip-list">
+        <span>
+         Masjid participation enquiries
+        </span>
+        <span>
+         Youth challenge information
+        </span>
+        <span>
+         Participant registration support
+        </span>
+        <span>
+         NFC membership cards
+        </span>
+        <span>
+         Attendance and challenge tracking
+        </span>
+        <span>
+         Community partnerships and volunteering
+        </span>
+       </div>
+       <a class="detail-enquiry-link" data-prefill-company="rijal" href="#contact">
+        Enquire about RIJAL AL-FAJR&nbsp; &nearrow;
+       </a>
+      </section>
+     </div>
+     <p class="business-footnote">
+      One group. Multiple capabilities. A shared commitment to building meaningful opportunities.
+     </p>
+    </div>
+   </section>
+   <section id="values">
+    <div class="container">
+     <div class="section-label reveal">
+      What 7ELVANT Stands For
+     </div>
+     <h2 class="section-title reveal">
+      A name with a forward vision.
+     </h2>
+     <p class="section-copy reveal">
+      The spirit behind 7ELVANT is reflected in the values that guide how we build, lead and move forward.
+     </p>
+     <div class="values-grid">
+      <div class="value reveal">
+       <h3>
+        Excellence
+       </h3>
+       <p>
+        We aim to deliver thoughtful work and meaningful standards in everything we build.
+       </p>
+      </div>
+      <div class="value reveal">
+       <h3>
+        Leadership
+       </h3>
+       <p>
+        We take responsibility, bring people together and move ideas towards action.
+       </p>
+      </div>
+      <div class="value reveal">
+       <h3>
+        Vision
+       </h3>
+       <p>
+        We look beyond today and work towards opportunities with long-term potential.
+       </p>
+      </div>
+      <div class="value reveal">
+       <h3>
+        Advancement
+       </h3>
+       <p>
+        We keep learning, improving and moving forward with purpose.
+       </p>
+      </div>
+      <div class="value reveal">
+       <h3>
+        New Opportunities
+       </h3>
+       <p>
+        We look for possibilities that connect ambition with real-world action.
+       </p>
+      </div>
+      <div class="value reveal">
+       <h3>
+        Transformation
+       </h3>
+       <p>
+        We turn ideas into solutions that can make a positive difference.
+       </p>
+      </div>
+     </div>
+    </div>
+   </section>
+   <section class="contact" id="contact">
+    <div class="container contact-panel reveal">
+     <div>
+      <div class="section-label">
+       Start a Conversation
+      </div>
+      <h2 class="section-title">
+       Have an ambition?
+       <br/>
+       Let's explore it.
+      </h2>
+      <p class="section-copy">
+       Tell us what you are looking to build, improve or achieve. Whether it is a business partnership, a service requirement or a new opportunity, our team would be glad to hear from you.
+      </p>
+      <div class="contact-links">
+       <a class="contact-link" href="#contact" id="phoneLink">
+        <span>
+         CALL / WHATSAPP
+        </span>
+        <strong id="phoneDisplay">
+         Contact number to be configured
+        </strong>
+       </a>
+       <a class="contact-link" href="https://www.instagram.com/" id="instagramLink" rel="noopener" target="_blank">
+        <span>
+         INSTAGRAM
+        </span>
+        <strong>
+         Follow 7ELVANT GROUP &nearrow;
+        </strong>
+       </a>
+      </div>
+     </div>
+     <form class="contact-form" id="contactForm">
+      <label for="leadName">
+       Your name
+      </label>
+      <input autocomplete="name" id="leadName" maxlength="80" name="name" placeholder="Enter your full name" required=""/>
+      <label for="leadPhone">
+       Phone number
+      </label>
+      <input autocomplete="tel" id="leadPhone" inputmode="tel" maxlength="20" name="phone" placeholder="Enter your contact number" required=""/>
+      <label for="leadCompany">
+       Which company or initiative are you contacting?
+      </label>
+      <select id="leadCompany" name="company" required="">
+       <option disabled="" selected="" value="">
+        Select a company
+       </option>
+       <option value="tbd">
+        TBD GROUP
+       </option>
+       <option value="coreva">
+        COREVA BUSINESS SOLUTIONS
+       </option>
+       <option value="velora-digital">
+        VELORA DIGITAL
+       </option>
+       <option value="velora-tap">
+        VELORA TAP
+       </option>
+       <option value="rijal">
+        RIJAL AL-FAJR
+       </option>
+      </select>
+      <div class="conditional-field" hidden="" id="subsidiaryField">
+       <label for="leadSubsidiary">
+        Which TBD Group company?
+       </label>
+       <select id="leadSubsidiary" name="subsidiary">
+        <option disabled="" selected="" value="">
+         Select a company under TBD Group
+        </option>
+        <option value="TBD Builders &amp; Developers">
+         TBD BUILDERS &amp; DEVELOPERS
+        </option>
+        <option value="SR Prime Properties and Real Estate Developers">
+         SR PRIME PROPERTIES AND REAL ESTATE DEVELOPERS
+        </option>
+        <option value="Aureliv Interior Designs">
+         AURELIV INTERIOR DESIGNS
+        </option>
+       </select>
+      </div>
+      <div class="conditional-field" hidden="" id="requirementField">
+       <label for="leadRequirement">
+        What service do you need?
+       </label>
+       <select disabled="" id="leadRequirement" name="requirement" required="">
+        <option disabled="" selected="" value="">
+         First select a company above
+        </option>
+       </select>
+      </div>
+      <label for="leadMessage">
+       Tell us more (optional)
+      </label>
+      <textarea id="leadMessage" name="message" placeholder="Share a few details about your project, question or requirement..." rows="5"></textarea>
+      <button class="primary-btn" type="submit">
+       Send Enquiry&nbsp; &nearrow;
+      </button>
+      <div class="form-hint">
+       Your enquiry will open in WhatsApp with the company and service you selected.
+      </div>
+     </form>
+    </div>
+   </section>
   </main>
-  <footer><div class="container footer-inner"><a class="footer-brand" href="#home"><img src="assets/7elvant-logo.png" alt="">7ELVANT GROUP</a><span>© <span id="year"></span> 7ELVANT GROUP. All rights reserved.</span><a class="to-top" href="#home" aria-label="Back to top">↑</a></div></footer>
-  <div id="welcomeToast" role="status" aria-live="polite"><strong id="welcomeTitle">Welcome to 7ELVANT GROUP</strong><span>Explore our website and tell us your requirement. We look forward to connecting with you.</span></div>
-
+  <footer>
+   <div class="container footer-inner">
+    <a class="footer-brand" href="#home">
+     <img alt="" src="assets/7elvant-logo.png"/>
+     7ELVANT GROUP
+    </a>
+    <span>
+     &copy;
+     <span id="year">
+     </span>
+     7ELVANT GROUP. All rights reserved.
+    </span>
+    <a aria-label="Back to top" class="to-top" href="#home">
+     &uarr;
+    </a>
+   </div>
+  </footer>
+  <div aria-live="polite" id="welcomeToast" role="status">
+   <strong id="welcomeTitle">
+    Welcome to 7ELVANT GROUP
+   </strong>
+   <span>
+    Explore our website and tell us your requirement. We look forward to connecting with you.
+   </span>
+  </div>
   <script>
-    /* ================= WEBSITE SETTINGS =================
-       Enter your official WhatsApp number with country code, digits only.
-       Example format: 91XXXXXXXXXX (do not include +, spaces or dashes).
-       The number was not present in the uploaded index.html, so it has not been guessed.
-    */
-    const VELORA_DIGITAL_WHATSAPP = '918088590273';
-    /* Add the official Instagram profile URL here after the page is created. */
-    const SEVENELVANT_INSTAGRAM = 'https://www.instagram.com/';
+   /* ================================================================
+       7ELVANT GROUP — WEBSITE SETTINGS
+       The official Velora Digital contact number is stored in international
+       format below. Change it here if the business contact number changes.
+       ================================================================ */
+    const VELORA_DIGITAL_WHATSAPP = "918088590273";
+    const SEVENELVANT_INSTAGRAM = "https://www.instagram.com/";
 
-    const gate=document.getElementById('introGate');
-    const visitorForm=document.getElementById('visitorForm');
-    const visitorInput=document.getElementById('visitorName');
-    const toast=document.getElementById('welcomeToast');
-    const toastTitle=document.getElementById('welcomeTitle');
-    const personalWelcome=document.getElementById('personalWelcome');
-    const personalWelcomeTitle=document.getElementById('personalWelcomeTitle');
-    const phoneDisplay=document.getElementById('phoneDisplay');
-    const phoneLink=document.getElementById('phoneLink');
-    let currentVisitorName='';
-    document.getElementById('year').textContent=new Date().getFullYear();
+    /* ================================================================
+       VISITOR WELCOME AND PERSONAL GREETING
+       ================================================================ */
+    const introGate = document.getElementById("introGate");
+    const visitorForm = document.getElementById("visitorForm");
+    const visitorInput = document.getElementById("visitorName");
+    const welcomeToast = document.getElementById("welcomeToast");
+    const welcomeTitle = document.getElementById("welcomeTitle");
+    const personalWelcome = document.getElementById("personalWelcome");
+    const personalWelcomeTitle = document.getElementById("personalWelcomeTitle");
+    const speakAgainButton = document.getElementById("speakAgain");
+    let currentVisitorName = "";
 
-    function setContactLinks(){
-      const ready=/^\d{10,15}$/.test(VELORA_DIGITAL_WHATSAPP);
-      if(ready){phoneDisplay.textContent='+'+VELORA_DIGITAL_WHATSAPP;phoneLink.href='https://wa.me/'+VELORA_DIGITAL_WHATSAPP;phoneLink.target='_blank';phoneLink.rel='noopener';}
-      else{phoneDisplay.textContent='Add official WhatsApp number in website settings';phoneLink.href='#contact';}
-      document.getElementById('instagramLink').href=SEVENELVANT_INSTAGRAM;
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function cleanVisitorName(value) {
+      return value.trim().replace(/\s+/g, " ").slice(0, 60);
     }
-    setContactLinks();
 
-    function speakWelcome(name){
-      if(!('speechSynthesis' in window))return;
+    function speakWelcome(name) {
+      if (!("speechSynthesis" in window)) {
+        return;
+      }
+
       window.speechSynthesis.cancel();
-      const speech=new SpeechSynthesisUtterance(`Welcome ${name} to 7ELVANT GROUP. Where ambition meets opportunity. Explore our website and tell us your requirement. We look forward to connecting with you.`);
-      speech.lang='en-IN';speech.rate=.94;speech.pitch=1;speech.volume=1;
-      const voices=window.speechSynthesis.getVoices();
-      const indianVoice=voices.find(v=>v.lang&&v.lang.toLowerCase()==='en-in');
-      if(indianVoice)speech.voice=indianVoice;
-      window.speechSynthesis.speak(speech);
+
+      const message = [
+        `Welcome ${name} to 7ELVANT GROUP.`,
+        "Where ambition meets opportunity.",
+        "Explore our website and tell us your requirement.",
+        "We look forward to connecting with you."
+      ].join(" ");
+
+      const utterance = new SpeechSynthesisUtterance(message);
+      utterance.lang = "en-IN";
+      utterance.rate = 0.94;
+      utterance.pitch = 1;
+      utterance.volume = 1;
+
+      const voices = window.speechSynthesis.getVoices();
+      const preferredVoice = voices.find((voice) => {
+        return voice.lang && voice.lang.toLowerCase() === "en-in";
+      });
+
+      if (preferredVoice) {
+        utterance.voice = preferredVoice;
+      }
+
+      window.speechSynthesis.speak(utterance);
     }
-    function showPersonalWelcome(name,shouldSpeak){
-      currentVisitorName=name;
-      personalWelcomeTitle.textContent=`Welcome ${name} to 7ELVANT GROUP`;
-      personalWelcome.classList.add('show');
-      toastTitle.textContent=`Welcome ${name} to 7ELVANT GROUP`;
-      toast.classList.add('show');
-      window.setTimeout(()=>toast.classList.remove('show'),6500);
-      if(shouldSpeak)window.setTimeout(()=>speakWelcome(name),450);
+
+    function showPersonalWelcome(name, shouldSpeak) {
+      currentVisitorName = name;
+      personalWelcomeTitle.textContent = `Welcome ${name} to 7ELVANT GROUP`;
+      welcomeTitle.textContent = `Welcome ${name} to 7ELVANT GROUP`;
+      personalWelcome.classList.add("show");
+      welcomeToast.classList.add("show");
+
+      window.setTimeout(() => {
+        welcomeToast.classList.remove("show");
+      }, 6500);
+
+      if (shouldSpeak) {
+        window.setTimeout(() => speakWelcome(name), 450);
+      }
     }
-    visitorForm.addEventListener('submit',e=>{
-      e.preventDefault();
-      const cleanName=visitorInput.value.trim().replace(/\s+/g,' ');
-      if(!cleanName)return;
-      try{sessionStorage.setItem('7elvantVisitorName',cleanName);}catch(err){}
-      gate.classList.add('hide');
-      showPersonalWelcome(cleanName,true);
+
+    visitorForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const name = cleanVisitorName(visitorInput.value);
+
+      if (!name) {
+        visitorInput.focus();
+        return;
+      }
+
+      try {
+        sessionStorage.setItem("7elvantVisitorName", name);
+      } catch (error) {
+        /* The site still works when browser storage is unavailable. */
+      }
+
+      introGate.classList.add("hide");
+      showPersonalWelcome(name, true);
     });
-    let existingName='';
-    try{existingName=sessionStorage.getItem('7elvantVisitorName')||'';}catch(err){}
-    if(existingName){gate.classList.add('hide');showPersonalWelcome(existingName,false);}else{setTimeout(()=>visitorInput.focus(),350);}
-    document.getElementById('speakAgain').addEventListener('click',()=>{if(currentVisitorName)speakWelcome(currentVisitorName);});
 
-    const menuToggle=document.getElementById('menuToggle');
-    const navLinks=document.getElementById('navLinks');
-    menuToggle.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuToggle.setAttribute('aria-expanded',String(open));menuToggle.textContent=open?'✕':'☰';});
-    navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');menuToggle.textContent='☰';}));
+    let rememberedVisitorName = "";
 
-    if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));}else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));}
+    try {
+      rememberedVisitorName = sessionStorage.getItem("7elvantVisitorName") || "";
+    } catch (error) {
+      rememberedVisitorName = "";
+    }
 
-    document.getElementById('contactForm').addEventListener('submit',e=>{
-      e.preventDefault();
-      if(!/^\d{10,15}$/.test(VELORA_DIGITAL_WHATSAPP)){alert('Please add your official WhatsApp number in the WEBSITE SETTINGS section near the bottom of index.html.');return;}
-      const name=document.getElementById('leadName').value.trim();
-      const phone=document.getElementById('leadPhone').value.trim();
-      const subject=document.getElementById('leadSubject').value.trim();
-      const message=document.getElementById('leadMessage').value.trim();
-      const enquiry=`New enquiry for 7ELVANT GROUP\nName: ${name}\nPhone: ${phone}\nRequirement: ${subject}\nDetails: ${message}`;
-      window.open(`https://wa.me/${VELORA_DIGITAL_WHATSAPP}?text=${encodeURIComponent(enquiry)}`,'_blank','noopener');
+    if (rememberedVisitorName) {
+      introGate.classList.add("hide");
+      showPersonalWelcome(rememberedVisitorName, false);
+    } else {
+      window.setTimeout(() => visitorInput.focus(), 350);
+    }
+
+    speakAgainButton.addEventListener("click", () => {
+      if (currentVisitorName) {
+        speakWelcome(currentVisitorName);
+      }
+    });
+
+    /* ================================================================
+       MOBILE NAVIGATION
+       ================================================================ */
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.textContent = isOpen ? "✕" : "☰";
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    /* ================================================================
+       REVEAL ANIMATIONS
+       ================================================================ */
+    if ("IntersectionObserver" in window) {
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.12
+      });
+
+      document.querySelectorAll(".reveal").forEach((element) => {
+        revealObserver.observe(element);
+      });
+    } else {
+      document.querySelectorAll(".reveal").forEach((element) => {
+        element.classList.add("visible");
+      });
+    }
+
+    /* ================================================================
+       EXPANDABLE BUSINESS DETAILS
+       Only one business detail panel is open at a time.
+       ================================================================ */
+    const detailButtons = document.querySelectorAll("[data-details-target]");
+    const detailPanels = document.querySelectorAll(".business-detail-panel");
+
+    function closeAllBusinessDetails() {
+      detailPanels.forEach((panel) => {
+        panel.hidden = true;
+      });
+
+      detailButtons.forEach((button) => {
+        button.setAttribute("aria-expanded", "false");
+      });
+    }
+
+    detailButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const targetId = button.dataset.detailsTarget;
+        const targetPanel = document.getElementById(targetId);
+        const wasOpen = targetPanel && !targetPanel.hidden;
+
+        closeAllBusinessDetails();
+
+        if (!targetPanel || wasOpen) {
+          return;
+        }
+
+        targetPanel.hidden = false;
+        button.setAttribute("aria-expanded", "true");
+
+        window.setTimeout(() => {
+          targetPanel.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+          });
+        }, 60);
+      });
+    });
+
+    document.querySelectorAll(".detail-close").forEach((button) => {
+      button.addEventListener("click", () => {
+        closeAllBusinessDetails();
+      });
+    });
+
+    /* ================================================================
+       COMPANY-SPECIFIC ENQUIRY OPTIONS
+       The second and third dropdowns update according to the selected
+       business. TBD GROUP additionally asks which subsidiary is relevant.
+       ================================================================ */
+    const companySelect = document.getElementById("leadCompany");
+    const subsidiaryField = document.getElementById("subsidiaryField");
+    const subsidiarySelect = document.getElementById("leadSubsidiary");
+    const requirementField = document.getElementById("requirementField");
+    const requirementSelect = document.getElementById("leadRequirement");
+
+    const requirementOptions = {
+      tbd: {
+        "TBD Builders & Developers": [
+          "Residential construction",
+          "Commercial construction",
+          "Building development project",
+          "Project planning and execution",
+          "Construction consultation",
+          "Other construction enquiry"
+        ],
+        "SR Prime Properties and Real Estate Developers": [
+          "Property buying enquiry",
+          "Property selling enquiry",
+          "Real estate consultation",
+          "Property development opportunity",
+          "Investment or partnership enquiry",
+          "Other real estate enquiry"
+        ],
+        "Aureliv Interior Designs": [
+          "Residential interior design",
+          "Commercial or office interiors",
+          "Space planning consultation",
+          "Interior design and execution",
+          "Renovation or redesign",
+          "Other interior design enquiry"
+        ]
+      },
+      coreva: [
+        "Business setup and planning",
+        "Business consulting",
+        "Business operations and management",
+        "Process improvement and automation planning",
+        "Project coordination",
+        "Growth or partnership solutions",
+        "Other business solution"
+      ],
+      "velora-digital": [
+        "Website design and development",
+        "Web application development",
+        "Mobile application development",
+        "AI system or AI assistant development",
+        "Custom software or dashboard",
+        "Business automation",
+        "E-commerce platform development",
+        "UI/UX and digital branding",
+        "3D design or motion visuals",
+        "Other digital or technology requirement"
+      ],
+      "velora-tap": [
+        "NFC digital business cards",
+        "Digital profile or portfolio page",
+        "Staff or employee ID card system",
+        "NFC staff attendance system",
+        "School or institution ID system",
+        "QR identity and verification system",
+        "Visitor or access management workflow",
+        "Dashboard and analytics",
+        "Other NFC or digital identity requirement"
+      ],
+      rijal: [
+        "Masjid participation enquiry",
+        "Youth challenge information",
+        "Participant registration support",
+        "NFC membership card enquiry",
+        "Attendance platform support",
+        "Community partnership",
+        "Volunteering enquiry",
+        "Other Rijal Al-Fajr enquiry"
+      ]
+    };
+
+    function resetRequirementOptions(placeholderText) {
+      requirementSelect.innerHTML = "";
+      const placeholder = document.createElement("option");
+      placeholder.value = "";
+      placeholder.textContent = placeholderText;
+      placeholder.disabled = true;
+      placeholder.selected = true;
+      requirementSelect.appendChild(placeholder);
+      requirementSelect.disabled = true;
+    }
+
+    function populateRequirementOptions(options) {
+      resetRequirementOptions("Select your requirement");
+
+      options.forEach((optionText) => {
+        const option = document.createElement("option");
+        option.value = optionText;
+        option.textContent = optionText;
+        requirementSelect.appendChild(option);
+      });
+
+      requirementSelect.disabled = false;
+      requirementField.hidden = false;
+    }
+
+    function updateCompanyRequirements() {
+      const selectedCompany = companySelect.value;
+
+      subsidiaryField.hidden = selectedCompany !== "tbd";
+      requirementField.hidden = true;
+      resetRequirementOptions("First select a company above");
+
+      if (selectedCompany === "tbd") {
+        subsidiarySelect.required = true;
+        subsidiarySelect.value = "";
+        return;
+      }
+
+      subsidiarySelect.required = false;
+      subsidiarySelect.value = "";
+
+      if (selectedCompany && Array.isArray(requirementOptions[selectedCompany])) {
+        populateRequirementOptions(requirementOptions[selectedCompany]);
+      }
+    }
+
+    function updateTbdRequirements() {
+      const selectedSubsidiary = subsidiarySelect.value;
+      const options = requirementOptions.tbd[selectedSubsidiary];
+
+      if (options) {
+        populateRequirementOptions(options);
+      } else {
+        requirementField.hidden = true;
+        resetRequirementOptions("Select a TBD Group company first");
+      }
+    }
+
+    companySelect.addEventListener("change", updateCompanyRequirements);
+    subsidiarySelect.addEventListener("change", updateTbdRequirements);
+
+    /* Detail-panel enquiry links preselect the matching company. */
+    document.querySelectorAll("[data-prefill-company]").forEach((link) => {
+      link.addEventListener("click", () => {
+        const company = link.dataset.prefillCompany;
+        companySelect.value = company;
+        updateCompanyRequirements();
+
+        if (company === "tbd") {
+          subsidiarySelect.focus();
+        } else {
+          requirementSelect.focus();
+        }
+      });
+    });
+
+    /* ================================================================
+       CONTACT LINKS AND WHATSAPP ENQUIRY SUBMISSION
+       ================================================================ */
+    const phoneDisplay = document.getElementById("phoneDisplay");
+    const phoneLink = document.getElementById("phoneLink");
+    const instagramLink = document.getElementById("instagramLink");
+    const contactForm = document.getElementById("contactForm");
+
+    function configureContactLinks() {
+      const validNumber = /^\d{10,15}$/.test(VELORA_DIGITAL_WHATSAPP);
+
+      if (validNumber) {
+        phoneDisplay.textContent = `+${VELORA_DIGITAL_WHATSAPP}`;
+        phoneLink.href = `https://wa.me/${VELORA_DIGITAL_WHATSAPP}`;
+        phoneLink.target = "_blank";
+        phoneLink.rel = "noopener noreferrer";
+      } else {
+        phoneDisplay.textContent = "Contact number currently unavailable";
+        phoneLink.href = "#contact";
+      }
+
+      instagramLink.href = SEVENELVANT_INSTAGRAM;
+    }
+
+    configureContactLinks();
+
+    contactForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      if (!/^\d{10,15}$/.test(VELORA_DIGITAL_WHATSAPP)) {
+        window.alert("The official WhatsApp number is not configured. Please update the website settings.");
+        return;
+      }
+
+      if (!contactForm.reportValidity()) {
+        return;
+      }
+
+      const visitorName = document.getElementById("leadName").value.trim();
+      const visitorPhone = document.getElementById("leadPhone").value.trim();
+      const selectedCompany = companySelect.options[companySelect.selectedIndex].text;
+      const selectedSubsidiary = subsidiarySelect.value;
+      const selectedRequirement = requirementSelect.value;
+      const visitorMessage = document.getElementById("leadMessage").value.trim();
+
+      const enquiryLines = [
+        "NEW WEBSITE ENQUIRY — 7ELVANT GROUP",
+        "",
+        `Name: ${visitorName}`,
+        `Contact number: ${visitorPhone}`,
+        `Company: ${selectedCompany}`
+      ];
+
+      if (selectedCompany === "TBD GROUP" && selectedSubsidiary) {
+        enquiryLines.push(`TBD Group company: ${selectedSubsidiary}`);
+      }
+
+      enquiryLines.push(`Requirement: ${selectedRequirement}`);
+      enquiryLines.push(`Details: ${visitorMessage || "Not provided"}`);
+      enquiryLines.push("", "Sent from the official 7ELVANT GROUP website.");
+
+      const whatsappMessage = encodeURIComponent(enquiryLines.join("\n"));
+      const whatsappUrl = `https://wa.me/${VELORA_DIGITAL_WHATSAPP}?text=${whatsappMessage}`;
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    });
+
+    /* ================================================================
+       ACCESSIBILITY: close the mobile menu when Escape is pressed.
+       ================================================================ */
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+        closeAllBusinessDetails();
+      }
     });
   </script>
-</body>
+ </body>
 </html>
