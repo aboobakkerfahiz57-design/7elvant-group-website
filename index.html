@@ -1440,6 +1440,58 @@ section {
 @media(max-width:680px){.nav-language{margin-left:auto}.brand img{width:66px;height:66px}}
 
   .business-image img { max-width:100%; max-height:100%; width:100%; height:100%; object-fit:contain !important; padding:22px; background:transparent !important; }
+
+/* FINAL PRESENTATION OVERRIDES — logos are identity marks, not photo panels. */
+.business-card {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 23px 24px;
+  background: linear-gradient(145deg, rgba(9,31,52,.92), rgba(3,15,29,.96));
+}
+.business-image {
+  height: 96px !important;
+  min-height: 96px;
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 !important;
+  margin: 0 0 18px;
+  border: 0 !important;
+  background: transparent !important;
+  overflow: visible;
+}
+.business-image img.company-card-logo {
+  display: block;
+  width: auto !important;
+  height: auto !important;
+  max-width: min(190px, 72%);
+  max-height: 82px;
+  object-fit: contain !important;
+  object-position: left center;
+  padding: 0 !important;
+  margin: 0;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.business-image:after { display: none !important; }
+.business-body { padding: 0 !important; margin: 0 !important; }
+.business-card h3 { margin-top: 10px; }
+.business-card:hover { transform: translateY(-5px); }
+.language-picker { margin: 0 0 20px; }
+.language-picker button { min-width: 92px; }
+.nav-language { flex: 0 0 auto; min-height: 38px; }
+@media (max-width: 950px) {
+  .business-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 680px) {
+  .business-grid { grid-template-columns: 1fr; }
+  .business-card { padding: 20px; }
+  .business-image { height: 78px !important; min-height: 78px; margin-bottom: 14px; }
+  .business-image img.company-card-logo { max-height: 68px; max-width: 65%; }
+  .nav-language { display: block; margin-left: auto; padding: 8px; }
+}
   </style>
  </head>
  <body>
@@ -1449,6 +1501,11 @@ section {
     <img alt="7ELVANT GROUP logo" class="gate-logo" src="7elvant-logo.png"/>
     <div class="eyebrow">
      Where Ambition Meets Opportunity
+    </div>
+    <div class="language-picker" role="group" aria-label="Choose website language">
+     <button type="button" data-language-choice="en" aria-pressed="true">English</button>
+     <button type="button" data-language-choice="kn" aria-pressed="false">ಕನ್ನಡ</button>
+     <button type="button" data-language-choice="hi" aria-pressed="false">हिन्दी</button>
     </div>
     <h1 id="gateTitle" data-i18n="gateTitle">
      Welcome to 7ELVANT GROUP
@@ -1489,6 +1546,11 @@ section {
       Contact
      </a>
     </nav>
+    <select class="nav-language" id="languageSelect" aria-label="Choose website language">
+     <option value="en">EN</option>
+     <option value="kn">ಕನ್ನಡ</option>
+     <option value="hi">हिन्दी</option>
+    </select>
     <a class="nav-cta" href="#contact">
      Partner With Us&nbsp; &nearrow;
     </a>
