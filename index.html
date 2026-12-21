@@ -22,7 +22,6 @@
   --muted:#a9bbce;
   --line:rgba(143,196,235,.18);
   --glass:rgba(5,22,40,.78);
-  --gold:#e9bd78;
   --radius:22px}
 
     * {
@@ -258,7 +257,7 @@ button {
   position:absolute;
   inset:0;
   z-index:-2;
-  background:linear-gradient(90deg,rgba(1,10,20,.98) 0%,rgba(2,14,28,.9) 34%,rgba(2,14,28,.26) 68%,rgba(2,14,28,.08) 100%),linear-gradient(0deg,#020b16 0%,transparent 26%),url('assets/hero-7elvant.png') center right/cover no-repeat;
+  background:linear-gradient(90deg,rgba(1,10,20,.98) 0%,rgba(2,14,28,.9) 34%,rgba(2,14,28,.26) 68%,rgba(2,14,28,.08) 100%),linear-gradient(0deg,#020b16 0%,transparent 26%),url('7elvant-hero-bg.png') center right/cover no-repeat;
   transform:scale(1.025);
   animation:heroReveal 1.5s ease-out both}
 
@@ -423,7 +422,7 @@ button {
   border-radius:26px;
   position:relative;
   overflow:hidden;
-  background:linear-gradient(145deg,#06182caa,#020914bb),url('assets/hero-7elvant.png') center/cover;
+  background:linear-gradient(145deg,#06182caa,#020914bb),url('7elvant-hero-bg.png') center/cover;
   box-shadow:inset 0 0 65px #008cff12,0 30px 80px #0005;
   transform-style:preserve-3d}
 
@@ -905,7 +904,7 @@ to {
   align-items:flex-start}
 
 .hero:before {
-  background:linear-gradient(180deg,rgba(2,12,24,.98) 0%,rgba(2,14,28,.88) 38%,rgba(2,14,28,.28) 72%,#020b16 100%),url('assets/hero-7elvant.png') 61% center/auto 100% no-repeat}
+  background:linear-gradient(180deg,rgba(2,12,24,.98) 0%,rgba(2,14,28,.88) 38%,rgba(2,14,28,.28) 72%,#020b16 100%),url('7elvant-hero-bg.png') 61% center/auto 100% no-repeat}
 
 .hero-inner {
   padding-top:125px;
@@ -1428,37 +1427,50 @@ section {
    }
 
     }
+
+/* Company logos: preserve supplied artwork; never add a logo background. */
+.company-image-logo, .company-card-logo { background:transparent !important; object-fit:contain !important; padding:18px; }
+.business-image { display:grid; place-items:center; background:transparent !important; border-bottom:1px solid var(--line); }
+.business-image:after { display:none !important; }
+.business-card { background:linear-gradient(145deg,#0a2540,#071629); }
+.language-picker { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:0 0 18px; }
+.language-picker button { border:1px solid #39749c; border-radius:999px; padding:9px 15px; color:#dff4ff; background:#061a2c; font-weight:700; }
+.language-picker button[aria-pressed="true"] { background:linear-gradient(105deg,#0878e8,#0abaff); border-color:#20c7ff; color:#fff; }
+.nav-language { border:1px solid var(--cyan); background:#061a2c; color:white; border-radius:999px; padding:9px 12px; font-weight:700; }
+@media(max-width:680px){.nav-language{margin-left:auto}.brand img{width:66px;height:66px}}
+
+  .business-image img { max-width:100%; max-height:100%; width:100%; height:100%; object-fit:contain !important; padding:22px; background:transparent !important; }
   </style>
  </head>
  <body>
   <!-- Keep the assets folder beside index.html when publishing to GitHub Pages. -->
   <div aria-labelledby="gateTitle" aria-modal="true" id="introGate" role="dialog">
    <div class="gate-card">
-    <img alt="7ELVANT GROUP logo" class="gate-logo" src="assets/7elvant-logo.png"/>
+    <img alt="7ELVANT GROUP logo" class="gate-logo" src="7elvant-logo.png"/>
     <div class="eyebrow">
      Where Ambition Meets Opportunity
     </div>
-    <h1 id="gateTitle">
+    <h1 id="gateTitle" data-i18n="gateTitle">
      Welcome to 7ELVANT GROUP
     </h1>
     <p>
-     Before you explore our world, may we know your name? We would love to welcome you personally.
+     <span data-i18n="gateIntro">Before you explore our world, may we know your name? We would love to welcome you personally.</span>
     </p>
     <form class="gate-input" id="visitorForm">
-     <input aria-label="Your name" autocomplete="name" id="visitorName" maxlength="60" placeholder="Enter your name" required="" type="text"/>
+     <input aria-label="Your name" autocomplete="name" id="visitorName" maxlength="60" placeholder="Enter your name" data-i18n-placeholder="namePlaceholder" required="" type="text"/>
      <button class="primary-btn" type="submit">
-      Enter Website&nbsp; &nearrow;
+      <span data-i18n="enterWebsite">Enter Website</span>&nbsp; &nearrow;
      </button>
     </form>
     <p class="gate-note">
-     Your name is used only to personalise your visit on this device.
+     <span data-i18n="privacyNote">Your name is used only to personalise your visit on this device.</span>
     </p>
    </div>
   </div>
   <header>
    <div class="container nav">
     <a aria-label="7ELVANT GROUP home" class="brand" href="#home">
-     <img alt="7ELVANT GROUP complete corporate logo" src="assets/7elvant-logo.png"/>
+     <img alt="7ELVANT GROUP complete corporate logo" src="7elvant-logo.png"/>
     </a>
     <nav aria-label="Main navigation" class="nav-links" id="navLinks">
      <a class="active" href="#home">
@@ -1639,7 +1651,7 @@ section {
      <div class="business-grid">
       <article class="business-card business-card--parent reveal" data-business-card="tbd">
        <div class="business-image">
-        <img alt="Premium real estate and property development" loading="lazy" src="assets/tbd-real-estate.jpg"/>
+        <img alt="TBD GROUP logo" loading="lazy" src="tbd-group-logo.png" class="company-card-logo"/>
        </div>
        <div class="business-body">
         <div class="card-number">
@@ -1661,7 +1673,7 @@ section {
       </article>
       <article class="business-card reveal" data-business-card="coreva">
        <div class="business-image">
-        <img alt="Business planning and management technology" loading="lazy" src="assets/coreva-technology.jpg"/>
+        <img alt="COREVA Business Solutions logo" loading="lazy" src="coreva-logo.png" class="company-card-logo"/>
        </div>
        <div class="business-body">
         <div class="card-number">
@@ -1683,7 +1695,7 @@ section {
       </article>
       <article class="business-card reveal" data-business-card="velora-digital">
        <div class="business-image">
-        <img alt="Digital products, web development and technology" loading="lazy" src="assets/coreva-technology.jpg"/>
+        <img alt="VELORA DIGITAL logo" loading="lazy" src="velora-digital-logo.png" class="company-card-logo"/>
        </div>
        <div class="business-body">
         <div class="card-number">
@@ -1705,7 +1717,7 @@ section {
       </article>
       <article class="business-card reveal" data-business-card="velora-tap">
        <div class="business-image">
-        <img alt="NFC digital business card being tapped on a smartphone" loading="lazy" src="assets/velora-tap.jpg"/>
+        <img alt="VELORA TAP logo" loading="lazy" src="velora-tap-logo.png" class="company-card-logo"/>
        </div>
        <div class="business-body">
         <div class="card-number">
@@ -1727,7 +1739,7 @@ section {
       </article>
       <article class="business-card reveal" data-business-card="rijal">
        <div class="business-image">
-        <img alt="Community youth initiative at dawn" loading="lazy" src="assets/rijal-al-fajr.jpg"/>
+        <img alt="RIJAL AL-FAJR logo" loading="lazy" src="rijal-al-fajr-logo.png" class="company-card-logo"/>
        </div>
        <div class="business-body">
         <div class="card-number">
@@ -1822,7 +1834,7 @@ section {
           03
          </span>
          <h4>
-          AURELIV INTERIOR DESIGNS
+          AURELIV INTERIORS.DESIGN
          </h4>
          <p>
           Interior design solutions that combine thoughtful planning, practical functionality and refined aesthetics.
@@ -2183,8 +2195,8 @@ section {
         <option value="SR Prime Properties and Real Estate Developers">
          SR PRIME PROPERTIES AND REAL ESTATE DEVELOPERS
         </option>
-        <option value="Aureliv Interior Designs">
-         AURELIV INTERIOR DESIGNS
+        <option value="AURELIV Interiors.Design">
+         AURELIV INTERIORS.DESIGN
         </option>
        </select>
       </div>
@@ -2215,7 +2227,7 @@ section {
   <footer>
    <div class="container footer-inner">
     <a class="footer-brand" href="#home">
-     <img alt="" src="assets/7elvant-logo.png"/>
+     <img alt="" src="7elvant-logo.png"/>
      7ELVANT GROUP
     </a>
     <span>
@@ -2244,6 +2256,87 @@ section {
        format below. Change it here if the business contact number changes.
        ================================================================ */
     const VELORA_DIGITAL_WHATSAPP = "918088590273";
+    const LANGUAGE_COPY = {
+      en: {
+        tagline:"Where Ambition Meets Opportunity", gateTitle:"Welcome to 7ELVANT GROUP", gateIntro:"Before you explore our world, may we know your name? We would love to welcome you personally.", namePlaceholder:"Enter your name", enterWebsite:"Enter Website", privacyNote:"Your name is used only to personalise your visit on this device.",
+        navHome:"Home", navAbout:"About", navBusinesses:"Businesses", navValues:"Our Values", navContact:"Contact", partner:"Partner With Us", replay:"🔊 Hear welcome again", explore:"Explore Our Businesses", discover:"Discover Our Story",
+        heroKicker:"A VISION FOR WHAT'S NEXT", heroTitle:"Where Ambition Meets Opportunity.", heroCopy:"A diversified business group bringing ideas, people and capabilities together across real estate, construction, interiors, business solutions, technology and community initiatives — creating opportunities and building ventures with purpose.", heroBadge:"One group. Multiple possibilities.",
+        aboutLabel:"Who We Are", aboutTitle:"Ambition deserves a place to grow.", aboutP1:"7ELVANT GROUP is built around a simple belief: people with ambition should be able to discover the right opportunities to make meaningful things happen. We bring ideas, people and business capabilities together to build ventures with purpose.", aboutP2:"Our approach is guided by excellence, leadership, vision, advancement, new opportunities and transformation — the values represented by the 7ELVANT name.",
+        ecosystem:"Our Ecosystem", businessTitle:"Businesses built around possibility.", businessIntro:"Explore the companies and initiatives within 7ELVANT GROUP. Select a business to understand what it does and the services it provides.", discuss:"Discuss Your Requirement", exploreTbd:"Explore TBD Group", exploreCoreva:"Explore Coreva", exploreDigital:"Explore Velora Digital", exploreTap:"Explore Velora Tap", exploreRijal:"Explore Rijal Al-Fajr",
+        valuesLabel:"What 7ELVANT Stands For", valuesTitle:"A name with a forward vision.", valuesCopy:"The spirit behind 7ELVANT is reflected in the values that guide how we build, lead and move forward.", contactLabel:"Start a Conversation", contactTitle:"Have an ambition? Let's explore it.", contactCopy:"Tell us what you are looking to build, improve or achieve. Whether it is a business partnership, a service requirement or a new opportunity, our team would be glad to hear from you.",
+        nameLabel:"Your name", phoneLabel:"Phone number", companyLabel:"Which company or initiative are you contacting?", subsidiaryLabel:"Which TBD Group company?", requirementLabel:"What service do you need?", messageLabel:"Tell us more (optional)", nameField:"Enter your full name", phoneField:"Enter your contact number", companyPrompt:"Select a company", subsidiaryPrompt:"Select a company under TBD Group", requirementPrompt:"First select a company above", messagePlaceholder:"Share a few details about your project, question or requirement...", send:"Send Enquiry", formHint:"Your enquiry will open in WhatsApp with the company and service you selected.", callWhatsApp:"CALL / WHATSAPP", instagram:"INSTAGRAM", follow:"Follow 7ELVANT GROUP", footer:"All rights reserved.", welcomeToast:"Explore our website and tell us your requirement. We look forward to connecting with you.",
+        welcome:(n)=>`Welcome ${n} to 7ELVANT GROUP.`, speech:"Where ambition meets opportunity. Explore our website and tell us your requirement. We look forward to connecting with you."
+      },
+      kn: {
+        tagline:"ಆಕಾಂಕ್ಷೆ ಮತ್ತು ಅವಕಾಶಗಳು ಒಂದಾಗುವ ತಾಣ", gateTitle:"7ELVANT GROUP ಗೆ ಸ್ವಾಗತ", gateIntro:"ನಮ್ಮ ಜಗತ್ತನ್ನು ಅನ್ವೇಷಿಸುವ ಮೊದಲು, ದಯವಿಟ್ಟು ನಿಮ್ಮ ಹೆಸರನ್ನು ತಿಳಿಸಿ. ನಿಮ್ಮನ್ನು ಆತ್ಮೀಯವಾಗಿ ಸ್ವಾಗತಿಸಲು ನಮಗೆ ಸಂತೋಷ.", namePlaceholder:"ನಿಮ್ಮ ಹೆಸರನ್ನು ನಮೂದಿಸಿ", enterWebsite:"ವೆಬ್‌ಸೈಟ್ ಪ್ರವೇಶಿಸಿ", privacyNote:"ಈ ಸಾಧನದಲ್ಲಿ ನಿಮ್ಮ ಭೇಟಿಯನ್ನು ವೈಯಕ್ತೀಕರಿಸಲು ಮಾತ್ರ ನಿಮ್ಮ ಹೆಸರನ್ನು ಬಳಸಲಾಗುತ್ತದೆ.",
+        navHome:"ಮುಖಪುಟ", navAbout:"ನಮ್ಮ ಬಗ್ಗೆ", navBusinesses:"ವ್ಯವಹಾರಗಳು", navValues:"ನಮ್ಮ ಮೌಲ್ಯಗಳು", navContact:"ಸಂಪರ್ಕಿಸಿ", partner:"ನಮ್ಮೊಂದಿಗೆ ಕೈಜೋಡಿಸಿ", replay:"🔊 ಸ್ವಾಗತವನ್ನು ಮತ್ತೆ ಕೇಳಿ", explore:"ನಮ್ಮ ವ್ಯವಹಾರಗಳನ್ನು ನೋಡಿ", discover:"ನಮ್ಮ ಪರಿಚಯ ತಿಳಿಯಿರಿ",
+        heroKicker:"ಮುಂದಿನ ಭವಿಷ್ಯದ ದೃಷ್ಟಿಕೋನ", heroTitle:"ಆಕಾಂಕ್ಷೆ ಮತ್ತು ಅವಕಾಶಗಳು ಒಂದಾಗುವ ತಾಣ.", heroCopy:"ರಿಯಲ್ ಎಸ್ಟೇಟ್, ನಿರ್ಮಾಣ, ಒಳಾಂಗಣ ವಿನ್ಯಾಸ, ವ್ಯವಹಾರ ಪರಿಹಾರಗಳು, ತಂತ್ರಜ್ಞಾನ ಮತ್ತು ಸಮುದಾಯ ಉಪಕ್ರಮಗಳ ಮೂಲಕ ಜನರು, ಆಲೋಚನೆಗಳು ಮತ್ತು ಸಾಮರ್ಥ್ಯಗಳನ್ನು ಒಟ್ಟುಗೂಡಿಸುವ ವೈವಿಧ್ಯಮಯ ಉದ್ಯಮ ಸಮೂಹ.", heroBadge:"ಒಂದು ಸಮೂಹ. ಅನೇಕ ಸಾಧ್ಯತೆಗಳು.",
+        aboutLabel:"ನಾವು ಯಾರು", aboutTitle:"ಆಕಾಂಕ್ಷೆಗಳು ಬೆಳೆಯಲು ಒಂದು ವೇದಿಕೆ.", aboutP1:"7ELVANT GROUP ಒಂದು ಸರಳ ನಂಬಿಕೆಯ ಮೇಲೆ ನಿರ್ಮಿತವಾಗಿದೆ: ಸಾಧಿಸುವ ಹಂಬಲವಿರುವವರು ತಮ್ಮ ಗುರಿಗಳನ್ನು ಸಾಕಾರಗೊಳಿಸಲು ಸರಿಯಾದ ಅವಕಾಶಗಳನ್ನು ಕಂಡುಕೊಳ್ಳಬೇಕು. ಉದ್ದೇಶಪೂರ್ಣ ಉದ್ಯಮಗಳನ್ನು ನಿರ್ಮಿಸಲು ನಾವು ಆಲೋಚನೆಗಳು, ಜನರು ಮತ್ತು ವ್ಯವಹಾರ ಸಾಮರ್ಥ್ಯಗಳನ್ನು ಒಟ್ಟುಗೂಡಿಸುತ್ತೇವೆ.", aboutP2:"ನಮ್ಮ ಕಾರ್ಯವೈಖರಿಗೆ ಶ್ರೇಷ್ಠತೆ, ನಾಯಕತ್ವ, ದೂರದೃಷ್ಟಿ, ಪ್ರಗತಿ, ಹೊಸ ಅವಕಾಶಗಳು ಮತ್ತು ಪರಿವರ್ತನೆ ಮಾರ್ಗದರ್ಶಕವಾಗಿವೆ.",
+        ecosystem:"ನಮ್ಮ ಉದ್ಯಮ ಜಾಲ", businessTitle:"ಸಾಧ್ಯತೆಗಳ ಸುತ್ತ ನಿರ್ಮಿತ ವ್ಯವಹಾರಗಳು.", businessIntro:"7ELVANT GROUP ನಲ್ಲಿರುವ ಕಂಪನಿಗಳು ಮತ್ತು ಉಪಕ್ರಮಗಳನ್ನು ಅನ್ವೇಷಿಸಿ. ಸೇವೆಗಳು ಮತ್ತು ವಿವರಗಳನ್ನು ತಿಳಿಯಲು ಆಯ್ಕೆಮಾಡಿ.", discuss:"ನಿಮ್ಮ ಅಗತ್ಯದ ಬಗ್ಗೆ ಮಾತನಾಡಿ", exploreTbd:"TBD Group ವಿವರಗಳು", exploreCoreva:"COREVA ವಿವರಗಳು", exploreDigital:"VELORA DIGITAL ವಿವರಗಳು", exploreTap:"VELORA TAP ವಿವರಗಳು", exploreRijal:"RIJAL AL-FAJR ವಿವರಗಳು",
+        valuesLabel:"7ELVANT ನ ಮೌಲ್ಯಗಳು", valuesTitle:"ಮುಂದಿನ ಭವಿಷ್ಯವನ್ನು ನೋಡುವ ಹೆಸರು.", valuesCopy:"ನಾವು ನಿರ್ಮಿಸುವ, ಮುನ್ನಡೆಸುವ ಮತ್ತು ಬೆಳೆಯುವ ರೀತಿಯನ್ನು ನಮ್ಮ ಮೌಲ್ಯಗಳು ಪ್ರತಿಬಿಂಬಿಸುತ್ತವೆ.", contactLabel:"ಸಂಪರ್ಕ ಆರಂಭಿಸಿ", contactTitle:"ನಿಮ್ಮಲ್ಲಿ ಒಂದು ಆಕಾಂಕ್ಷೆಯಿದೆಯೇ? ಅದನ್ನು ಅನ್ವೇಷಿಸೋಣ.", contactCopy:"ನೀವು ನಿರ್ಮಿಸಲು, ಸುಧಾರಿಸಲು ಅಥವಾ ಸಾಧಿಸಲು ಬಯಸುವುದನ್ನು ನಮಗೆ ತಿಳಿಸಿ. ವ್ಯವಹಾರ ಪಾಲುದಾರಿಕೆ, ಸೇವೆ ಅಥವಾ ಹೊಸ ಅವಕಾಶ ಯಾವುದಾದರೂ ಆಗಿರಲಿ, ನಿಮ್ಮೊಂದಿಗೆ ಸಂಪರ್ಕಿಸಲು ನಾವು ಸಂತೋಷಪಡುತ್ತೇವೆ.",
+        nameLabel:"ನಿಮ್ಮ ಹೆಸರು", phoneLabel:"ದೂರವಾಣಿ ಸಂಖ್ಯೆ", companyLabel:"ಯಾವ ಕಂಪನಿ ಅಥವಾ ಉಪಕ್ರಮವನ್ನು ಸಂಪರ್ಕಿಸುತ್ತಿದ್ದೀರಿ?", subsidiaryLabel:"ಯಾವ TBD Group ಕಂಪನಿ?", requirementLabel:"ನಿಮಗೆ ಯಾವ ಸೇವೆ ಬೇಕು?", messageLabel:"ಹೆಚ್ಚಿನ ವಿವರಗಳು (ಐಚ್ಛಿಕ)", nameField:"ನಿಮ್ಮ ಪೂರ್ಣ ಹೆಸರನ್ನು ನಮೂದಿಸಿ", phoneField:"ನಿಮ್ಮ ಸಂಪರ್ಕ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ", companyPrompt:"ಕಂಪನಿಯನ್ನು ಆಯ್ಕೆಮಾಡಿ", subsidiaryPrompt:"TBD Group ಕಂಪನಿಯನ್ನು ಆಯ್ಕೆಮಾಡಿ", requirementPrompt:"ಮೊದಲು ಕಂಪನಿಯನ್ನು ಆಯ್ಕೆಮಾಡಿ", messagePlaceholder:"ನಿಮ್ಮ ಯೋಜನೆ ಅಥವಾ ಅಗತ್ಯದ ಬಗ್ಗೆ ಕೆಲವು ವಿವರಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳಿ...", send:"ವಿಚಾರಣೆ ಕಳುಹಿಸಿ", formHint:"ನೀವು ಆಯ್ಕೆಮಾಡಿದ ಕಂಪನಿ ಮತ್ತು ಸೇವೆಯ ವಿವರಗಳೊಂದಿಗೆ WhatsApp ತೆರೆಯುತ್ತದೆ.", callWhatsApp:"ಕರೆ / ವಾಟ್ಸಾಪ್", instagram:"ಇನ್‌ಸ್ಟಾಗ್ರಾಮ್", follow:"7ELVANT GROUP ಅನ್ನು ಅನುಸರಿಸಿ", footer:"ಎಲ್ಲ ಹಕ್ಕುಗಳನ್ನು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ.", welcomeToast:"ನಮ್ಮ ವೆಬ್‌ಸೈಟ್ ಅನ್ವೇಷಿಸಿ ಮತ್ತು ನಿಮ್ಮ ಅಗತ್ಯವನ್ನು ತಿಳಿಸಿ. ನಿಮ್ಮೊಂದಿಗೆ ಸಂಪರ್ಕಿಸಲು ನಾವು ಎದುರು ನೋಡುತ್ತಿದ್ದೇವೆ.",
+        welcome:(n)=>`ನಮಸ್ಕಾರ ${n}, 7ELVANT GROUP ಗೆ ಸ್ವಾಗತ.`, speech:"ಆಕಾಂಕ್ಷೆ ಮತ್ತು ಅವಕಾಶಗಳು ಒಂದಾಗುವ ತಾಣ. ನಮ್ಮ ವೆಬ್‌ಸೈಟ್ ಅನ್ವೇಷಿಸಿ ಮತ್ತು ನಿಮ್ಮ ಅಗತ್ಯವನ್ನು ತಿಳಿಸಿ. ನಿಮ್ಮೊಂದಿಗೆ ಸಂಪರ್ಕಿಸಲು ನಾವು ಎದುರು ನೋಡುತ್ತಿದ್ದೇವೆ."
+      },
+      hi: {
+        tagline:"जहाँ महत्वाकांक्षा अवसरों से मिलती है", gateTitle:"7ELVANT GROUP में आपका स्वागत है", gateIntro:"हमारी दुनिया देखने से पहले, कृपया अपना नाम बताएं। हम आपका व्यक्तिगत रूप से स्वागत करना चाहेंगे।", namePlaceholder:"अपना नाम दर्ज करें", enterWebsite:"वेबसाइट में प्रवेश करें", privacyNote:"आपका नाम केवल इस डिवाइस पर आपके अनुभव को व्यक्तिगत बनाने के लिए उपयोग किया जाएगा।",
+        navHome:"होम", navAbout:"हमारे बारे में", navBusinesses:"व्यवसाय", navValues:"हमारे मूल्य", navContact:"संपर्क", partner:"हमसे जुड़ें", replay:"🔊 स्वागत फिर से सुनें", explore:"हमारे व्यवसाय देखें", discover:"हमारी कहानी जानें",
+        heroKicker:"आने वाले कल की एक दृष्टि", heroTitle:"जहाँ महत्वाकांक्षा अवसरों से मिलती है।", heroCopy:"रियल एस्टेट, निर्माण, इंटीरियर, व्यावसायिक समाधान, तकनीक और सामुदायिक पहलों में विचारों, लोगों और क्षमताओं को जोड़ने वाला एक विविध व्यावसायिक समूह।", heroBadge:"एक समूह। अनेक संभावनाएँ।",
+        aboutLabel:"हम कौन हैं", aboutTitle:"महत्वाकांक्षा को आगे बढ़ने का अवसर मिलना चाहिए।", aboutP1:"7ELVANT GROUP इस विश्वास पर बना है कि महत्वाकांक्षी लोगों को अपने लक्ष्यों को साकार करने के लिए सही अवसर मिलने चाहिए। हम उद्देश्यपूर्ण उद्यम बनाने के लिए विचारों, लोगों और व्यावसायिक क्षमताओं को जोड़ते हैं।", aboutP2:"हमारा दृष्टिकोण उत्कृष्टता, नेतृत्व, दूरदृष्टि, प्रगति, नए अवसरों और परिवर्तन से प्रेरित है।",
+        ecosystem:"हमारा व्यवसाय समूह", businessTitle:"संभावनाओं पर आधारित व्यवसाय।", businessIntro:"7ELVANT GROUP की कंपनियों और पहलों को देखें। सेवाओं और विवरणों को जानने के लिए किसी व्यवसाय को चुनें।", discuss:"अपनी आवश्यकता पर चर्चा करें", exploreTbd:"TBD Group देखें", exploreCoreva:"COREVA देखें", exploreDigital:"VELORA DIGITAL देखें", exploreTap:"VELORA TAP देखें", exploreRijal:"RIJAL AL-FAJR देखें",
+        valuesLabel:"7ELVANT के मूल्य", valuesTitle:"भविष्य की सोच वाला नाम।", valuesCopy:"हमारे मूल्य हमारे निर्माण, नेतृत्व और आगे बढ़ने के तरीके को दिशा देते हैं।", contactLabel:"बातचीत शुरू करें", contactTitle:"आपका कोई सपना है? आइए उसे साकार करने की राह खोजें।", contactCopy:"हमें बताएं कि आप क्या बनाना, सुधारना या हासिल करना चाहते हैं। व्यावसायिक साझेदारी, सेवा या नए अवसर के लिए हम आपसे जुड़कर प्रसन्न होंगे।",
+        nameLabel:"आपका नाम", phoneLabel:"फ़ोन नंबर", companyLabel:"आप किस कंपनी या पहल से संपर्क कर रहे हैं?", subsidiaryLabel:"TBD Group की कौन-सी कंपनी?", requirementLabel:"आपको कौन-सी सेवा चाहिए?", messageLabel:"अधिक जानकारी (वैकल्पिक)", nameField:"अपना पूरा नाम दर्ज करें", phoneField:"अपना संपर्क नंबर दर्ज करें", companyPrompt:"कंपनी चुनें", subsidiaryPrompt:"TBD Group की कंपनी चुनें", requirementPrompt:"पहले ऊपर कंपनी चुनें", messagePlaceholder:"अपने प्रोजेक्ट या आवश्यकता के बारे में कुछ जानकारी दें...", send:"पूछताछ भेजें", formHint:"आपकी चुनी हुई कंपनी और सेवा के विवरण के साथ WhatsApp खुलेगा।", callWhatsApp:"कॉल / व्हाट्सऐप", instagram:"इंस्टाग्राम", follow:"7ELVANT GROUP को फ़ॉलो करें", footer:"सर्वाधिकार सुरक्षित।", welcomeToast:"हमारी वेबसाइट देखें और अपनी आवश्यकता बताएं। हम आपसे जुड़ने के लिए उत्सुक हैं।",
+        welcome:(n)=>`नमस्ते ${n}, 7ELVANT GROUP में आपका स्वागत है।`, speech:"जहाँ महत्वाकांक्षा अवसरों से मिलती है। हमारी वेबसाइट देखें और अपनी आवश्यकता बताएं। हम आपसे जुड़ने के लिए उत्सुक हैं।"
+      }
+    };
+    let currentLanguage = (()=>{try{return localStorage.getItem('7elvantLanguage')||'en'}catch(e){return 'en'}})();
+    const languageSelect = document.getElementById('languageSelect');
+    const languageButtons = document.querySelectorAll('[data-language-choice]');
+    const translationsByText = {
+      en:{},
+      kn:{'Home':'ಮುಖಪುಟ','About':'ನಮ್ಮ ಬಗ್ಗೆ','Businesses':'ವ್ಯವಹಾರಗಳು','Our Values':'ನಮ್ಮ ಮೌಲ್ಯಗಳು','Contact':'ಸಂಪರ್ಕಿಸಿ','Partner With Us':'ನಮ್ಮೊಂದಿಗೆ ಕೈಜೋಡಿಸಿ','A VISION FOR WHAT\'S NEXT':'ಮುಂದಿನ ಭವಿಷ್ಯದ ದೃಷ್ಟಿಕೋನ','Who We Are':'ನಾವು ಯಾರು','Our Ecosystem':'ನಮ್ಮ ಉದ್ಯಮ ಜಾಲ','Our Values':'ನಮ್ಮ ಮೌಲ್ಯಗಳು','Start a Conversation':'ಸಂಪರ್ಕ ಆರಂಭಿಸಿ','Excellence':'ಶ್ರೇಷ್ಠತೆ','Leadership':'ನಾಯಕತ್ವ','Vision':'ದೂರದೃಷ್ಟಿ','Advancement':'ಪ್ರಗತಿ','New Opportunities':'ಹೊಸ ಅವಕಾಶಗಳು','Transformation':'ಪರಿವರ್ತನೆ'},
+      hi:{'Home':'होम','About':'हमारे बारे में','Businesses':'व्यवसाय','Our Values':'हमारे मूल्य','Contact':'संपर्क','Partner With Us':'हमसे जुड़ें','A VISION FOR WHAT\'S NEXT':'आने वाले कल की एक दृष्टि','Who We Are':'हम कौन हैं','Our Ecosystem':'हमारा व्यवसाय समूह','Start a Conversation':'बातचीत शुरू करें','Excellence':'उत्कृष्टता','Leadership':'नेतृत्व','Vision':'दूरदृष्टि','Advancement':'प्रगति','New Opportunities':'नए अवसर','Transformation':'परिवर्तन'}
+    };
+    function applyLanguage(lang) {
+      currentLanguage = ['en','kn','hi'].includes(lang) ? lang : 'en';
+      const c = LANGUAGE_COPY[currentLanguage];
+      document.documentElement.lang = currentLanguage === 'kn' ? 'kn' : currentLanguage === 'hi' ? 'hi' : 'en';
+      try { localStorage.setItem('7elvantLanguage', currentLanguage); } catch(e) {}
+      if (languageSelect) languageSelect.value = currentLanguage;
+      languageButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.languageChoice===currentLanguage)));
+      const setText=(id,value)=>{const el=document.getElementById(id);if(el&&value)el.textContent=value};
+      setText('gateTitle',c.gateTitle); setText('personalWelcomeTitle', currentVisitorName?c.welcome(currentVisitorName):c.gateTitle);
+      const nav = document.querySelectorAll('#navLinks a');
+      [c.navHome,c.navAbout,c.navBusinesses,c.navValues,c.navContact].forEach((v,i)=>{if(nav[i])nav[i].textContent=v});
+      const navCta=document.querySelector('.nav-cta'); if(navCta)navCta.textContent=c.partner;
+      const kicker=document.querySelector('.hero-kicker'); if(kicker)kicker.textContent=c.heroKicker;
+      const heroTitle=document.querySelector('.hero h1'); if(heroTitle)heroTitle.textContent=c.heroTitle;
+      const heroCopy=document.querySelector('.hero-copy'); if(heroCopy)heroCopy.textContent=c.heroCopy;
+      const badge=document.querySelector('.hero-badge');if(badge)badge.textContent=c.heroBadge;
+      const about=document.querySelector('#about'); if(about){const els=about.querySelectorAll('.section-label,.section-title,.section-copy'); if(els[0])els[0].textContent=c.aboutLabel;if(els[1])els[1].textContent=c.aboutTitle;if(els[2])els[2].textContent=c.aboutP1;if(els[3])els[3].textContent=c.aboutP2;}
+      const biz=document.querySelector('#businesses');if(biz){const els=biz.querySelectorAll('.section-label,.section-title,.section-copy');if(els[0])els[0].textContent=c.ecosystem;if(els[1])els[1].textContent=c.businessTitle;if(els[2])els[2].textContent=c.businessIntro;}
+      document.querySelectorAll('[data-details-target]').forEach((b,i)=>b.textContent=[c.exploreTbd,c.exploreCoreva,c.exploreDigital,c.exploreTap,c.exploreRijal][i]||b.textContent);
+      const val=document.querySelector('#values');if(val){const els=val.querySelectorAll('.section-label,.section-title,.section-copy');if(els[0])els[0].textContent=c.valuesLabel;if(els[1])els[1].textContent=c.valuesTitle;if(els[2])els[2].textContent=c.valuesCopy;}
+      const contact=document.querySelector('#contact');if(contact){const els=contact.querySelectorAll('.section-label,.section-title,.section-copy');if(els[0])els[0].textContent=c.contactLabel;if(els[1])els[1].textContent=c.contactTitle;if(els[2])els[2].textContent=c.contactCopy;}
+      const labels=document.querySelectorAll('.contact-form label');[c.nameLabel,c.phoneLabel,c.companyLabel,c.subsidiaryLabel,c.requirementLabel,c.messageLabel].forEach((v,i)=>{if(labels[i])labels[i].textContent=v});
+      const leadName=document.getElementById('leadName'),leadPhone=document.getElementById('leadPhone'),leadMessage=document.getElementById('leadMessage');if(leadName)leadName.placeholder=c.nameField;if(leadPhone)leadPhone.placeholder=c.phoneField;if(leadMessage)leadMessage.placeholder=c.messagePlaceholder;
+      const send=document.querySelector('#contactForm button[type=submit]');if(send)send.textContent=c.send;
+      const hint=document.querySelector('.form-hint');if(hint)hint.textContent=c.formHint;
+      const replay=document.getElementById('speakAgain');if(replay)replay.textContent=c.replay;
+      const toast=document.querySelector('#welcomeToast span');if(toast)toast.textContent=c.welcomeToast;
+      document.querySelectorAll('.nav-cta').forEach(el=>el.textContent=c.partner);
+      document.querySelectorAll('.outline-btn').forEach(el=>{if(el.textContent.includes('Discover'))el.textContent=c.discover;if(el.textContent.includes('Discuss'))el.textContent=c.discuss});
+      const companyPrompt=document.querySelector('#leadCompany option[value=""]');if(companyPrompt)companyPrompt.textContent=c.companyPrompt;
+      const subsidiaryPrompt=document.querySelector('#leadSubsidiary option[value=""]');if(subsidiaryPrompt)subsidiaryPrompt.textContent=c.subsidiaryPrompt;
+      document.querySelectorAll('.gate-card [data-i18n]').forEach(el=>{const key=el.dataset.i18n;if(c[key])el.textContent=c[key]});
+      const intro=document.querySelector('[data-i18n="gateIntro"]');if(intro)intro.textContent=c.gateIntro;
+      const nameInput=document.getElementById('visitorName');if(nameInput)nameInput.placeholder=c.namePlaceholder;
+      const enter=document.querySelector('[data-i18n="enterWebsite"]');if(enter)enter.textContent=c.enterWebsite;
+      const privacy=document.querySelector('[data-i18n="privacyNote"]');if(privacy)privacy.textContent=c.privacyNote;
+      if(currentVisitorName){setText('personalWelcomeTitle',c.welcome(currentVisitorName));setText('welcomeTitle',c.welcome(currentVisitorName));}
+    }
+    languageButtons.forEach(b=>b.addEventListener('click',()=>applyLanguage(b.dataset.languageChoice)));
+    if(languageSelect)languageSelect.addEventListener('change',()=>applyLanguage(languageSelect.value));
+
     const SEVENELVANT_INSTAGRAM = "https://www.instagram.com/";
 
     /* ================================================================
@@ -2266,41 +2359,29 @@ section {
     }
 
     function speakWelcome(name) {
-      if (!("speechSynthesis" in window)) {
-        return;
-      }
-
+      if (!('speechSynthesis' in window)) return;
       window.speechSynthesis.cancel();
-
-      const message = [
-        `Welcome ${name} to 7ELVANT GROUP.`,
-        "Where ambition meets opportunity.",
-        "Explore our website and tell us your requirement.",
-        "We look forward to connecting with you."
-      ].join(" ");
-
+      const copy = LANGUAGE_COPY[currentLanguage];
+      const message = `${copy.welcome(name)} ${copy.speech}`;
       const utterance = new SpeechSynthesisUtterance(message);
-      utterance.lang = "en-IN";
-      utterance.rate = 0.94;
-      utterance.pitch = 1;
-      utterance.volume = 1;
-
-      const voices = window.speechSynthesis.getVoices();
-      const preferredVoice = voices.find((voice) => {
-        return voice.lang && voice.lang.toLowerCase() === "en-in";
-      });
-
-      if (preferredVoice) {
-        utterance.voice = preferredVoice;
-      }
-
-      window.speechSynthesis.speak(utterance);
+      utterance.lang = currentLanguage === 'kn' ? 'kn-IN' : currentLanguage === 'hi' ? 'hi-IN' : 'en-IN';
+      utterance.rate = 0.92; utterance.pitch = 1.12; utterance.volume = 1;
+      const chooseVoice = () => {
+        const voices = window.speechSynthesis.getVoices();
+        const locale = utterance.lang.toLowerCase();
+        const matches = voices.filter(v => v.lang && (v.lang.toLowerCase() === locale || v.lang.toLowerCase().startsWith(locale.slice(0,2))));
+        const femaleHints = /female|woman|zira|heera|priya|kalpana|google.*(female|हिन्दी)|samantha/i;
+        utterance.voice = matches.find(v=>femaleHints.test(v.name)) || matches[0] || null;
+        window.speechSynthesis.speak(utterance);
+      };
+      if (window.speechSynthesis.getVoices().length) chooseVoice();
+      else { window.speechSynthesis.onvoiceschanged = chooseVoice; window.speechSynthesis.getVoices(); }
     }
 
     function showPersonalWelcome(name, shouldSpeak) {
       currentVisitorName = name;
-      personalWelcomeTitle.textContent = `Welcome ${name} to 7ELVANT GROUP`;
-      welcomeTitle.textContent = `Welcome ${name} to 7ELVANT GROUP`;
+      personalWelcomeTitle.textContent = LANGUAGE_COPY[currentLanguage].welcome(name);
+      welcomeTitle.textContent = LANGUAGE_COPY[currentLanguage].welcome(name);
       personalWelcome.classList.add("show");
       welcomeToast.classList.add("show");
 
@@ -2312,6 +2393,8 @@ section {
         window.setTimeout(() => speakWelcome(name), 450);
       }
     }
+
+    applyLanguage(currentLanguage);
 
     visitorForm.addEventListener("submit", (event) => {
       event.preventDefault();
@@ -2474,7 +2557,7 @@ section {
           "Investment or partnership enquiry",
           "Other real estate enquiry"
         ],
-        "Aureliv Interior Designs": [
+        "AURELIV Interiors.Design": [
           "Residential interior design",
           "Commercial or office interiors",
           "Space planning consultation",
