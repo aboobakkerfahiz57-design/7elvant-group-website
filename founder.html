@@ -155,7 +155,7 @@ const fmtDate=d=>d?new Date(d).toLocaleDateString("en-IN"):"—";
 function notify(message){const t=$("#toast");t.textContent=message;t.classList.add("show");clearTimeout(notify.timer);notify.timer=setTimeout(()=>t.classList.remove("show"),3500)}
 function deptOptions(){return cache.departments.map(d=>`<option value="${esc(d.id)}">${esc(d.name)}</option>`).join("")}
 async function fillDepartments(){const {data,error}=await db.from("command_departments").select("id,code,name,is_active").eq("is_active",true).order("name");if(error)throw error;cache.departments=data||[];$$(".deptSelect").forEach(s=>s.innerHTML=`<option value="">Select department</option>`+deptOptions());const staffSelect=$("#staffDepartment");if(staffSelect)staffSelect.innerHTML=`<option value="">Select department</option>`+deptOptions()}
-function showView(id){$$("[data-panel]").forEach(x=>x.classList.toggle("hide",x.dataset.panel!==id));$$(".navbtn").forEach(x=>x.classList.toggle("active",x.dataset.view===id));$("#crumb").textContent=id.replace(/([A-Z])/g," $1");$("#sidebar").classList.remove("open");if(id==="reports")loadReports();if(id==="approvals")loadApprovals();if(id==="updates")loadUpdates();if(id==="portalrequests")loadPortalRequests();if(id==="clientaccounts")loadClientAccounts();if(id==="documents")loadDocuments()}
+function showView(id){$$("[data-panel]").forEach(x=>x.classList.toggle("hide",x.dataset.panel!==id));$$(".navbtn").forEach(x=>x.classList.toggle("active",x.dataset.view===id));$("#crumb").textContent=id.replace(/([A-Z])/g," $1");$("#sidebar").classList.remove("open");if(id==="reports")renderReports();if(id==="approvals")loadApprovals();if(id==="updates")loadUpdates();if(id==="portalrequests")loadPortalRequests();if(id==="clientaccounts")loadClientAccounts();if(id==="documents")loadDocuments()}
 function openModal(id){$("#"+id).classList.add("open")}function closeModal(id){$("#"+id).classList.remove("open")}
 function rows(el,items,columns,empty="No records found."){if(!el)return;el.innerHTML=items.length?items.map(item=>`<tr>${columns.map(c=>`<td>${c.html?c.html(item):esc(item[c.key])}</td>`).join("")}</tr>`).join(""):`<tr><td colspan="${columns.length}" class="empty">${empty}</td></tr>`}
 async function selectRows(table,configure=q=>q){let q=db.from(table).select("*").order("created_at",{ascending:false});q=configure(q);const {data,error}=await q;if(error)throw error;return data||[]}
@@ -179,6 +179,8 @@ async function activateFounderSession(user,profile){
  $("#today").textContent=new Date().toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"});
  $("#connectionNotice").textContent="Supabase authentication connected. Loading founder records…";
  $("#systemStatus").textContent="Authenticated as "+user.email;
+ const marketingStaffName=$("#marketingForm [name=staff_name]");
+ if(marketingStaffName && !marketingStaffName.value) marketingStaffName.value=profile.full_name||user.email||"";
  $("#loginWrap").classList.add("hide");
  await refreshAll();
 }
@@ -217,8 +219,49 @@ async function signOut(){
  try{await db.auth.signOut({scope:"local"})}catch(e){console.warn("Sign-out:",e)}
  currentUser=null;currentProfile=null;location.reload();
 }
-async function refreshAll(){try{const [enquiries,customers,projects,staff,departments,work,transactions,invoices,marketing,tasks,payments]=await Promise.all([selectRows("command_enquiries"),selectRows("command_customers"),selectRows("command_projects"),db.from("command_profiles").select("id,user_id,full_name,email,phone,role,department_id,designation,is_active,created_at").neq("role","founder").order("created_at",{ascending:false}),db.from("command_departments").select("id,code,name,is_active").order("name"),selectRows("command_work_items"),selectRows("command_transactions"),selectRows("command_invoices"),selectRows("command_marketing_visits"),selectRows("command_tasks"),selectRows("command_payments")]);if(staff.error)throw staff.error;if(departments.error)throw departments.error;Object.assign(cache,{enquiries,customers,projects,staff:staff.data||[],departments:departments.data||[],work,transactions,invoices,marketing,tasks,payments});renderAll()}catch(e){console.error(e);$("#connectionNotice").textContent="Supabase login succeeded, but one or more expected database tables, columns or policies are unavailable: "+e.message;notify("Database connection issue: "+e.message)}}
-function populateRelations(){const paymentSelect=$("#paymentInvoice");if(paymentSelect){const current=paymentSelect.value;paymentSelect.innerHTML='<option value="">Select unpaid invoice</option>'+cache.invoices.filter(i=>i.kind==='invoice'&&Number(i.balance_due||0)>0&&!['cancelled','rejected'].includes(i.status)).map(i=>`<option value="${esc(i.id)}">${esc(i.invoice_no)} · ${esc(cache.customers.find(c=>c.id===i.customer_id)?.name||'Customer')} · Balance ${fmtMoney(i.balance_due)}</option>`).join('');if(current)paymentSelect.value=current;}const customerOptions='<option value="">Select customer</option>'+cache.customers.map(c=>`<option value="${esc(c.id)}">${esc(c.serial_no||'No serial')} — ${esc(c.name)}</option>`).join('');$$('.customerSelect').forEach(el=>{const v=el.value;el.innerHTML=customerOptions; if(v)el.value=v;});const projectOptions='<option value="">Select project</option>'+cache.projects.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');$$('.projectSelect').forEach(el=>{const v=el.value;el.innerHTML=projectOptions; if(v)el.value=v;});const staffOptions='<option value="">Unassigned</option>'+cache.staff.filter(x=>x.is_active&&x.role==='staff').map(x=>`<option value="${esc(x.user_id)}">${esc(x.full_name)} · ${esc(cache.departments.find(d=>d.id===x.department_id)?.name||'')}</option>`).join('');$$('.staffSelect').forEach(el=>{const v=el.value;el.innerHTML=staffOptions;if(v)el.value=v;});}
+async function refreshAll(){
+ // Load departments first. A failure in an unrelated table must never leave
+ // every department dropdown empty (the previous Promise.all did exactly that).
+ try{
+  const {data:departments,error:departmentError}=await db.from("command_departments")
+   .select("id,code,name,is_active").eq("is_active",true).order("name");
+  if(departmentError) throw departmentError;
+  cache.departments=departments||[];
+  populateRelations();
+ }catch(e){
+  console.error("Department loading failed:",e);
+  $$(".deptSelect").forEach(el=>el.innerHTML='<option value="">Departments unavailable — refresh</option>');
+  const staffDepartment=$("#staffDepartment");
+  if(staffDepartment) staffDepartment.innerHTML='<option value="">Departments unavailable — refresh</option>';
+  $("#connectionNotice").textContent="Could not load departments: "+e.message;
+  notify("Department list could not load: "+e.message);
+  return;
+ }
+ const jobs=[
+  ["enquiries",()=>selectRows("command_enquiries")],
+  ["customers",()=>selectRows("command_customers")],
+  ["projects",()=>selectRows("command_projects")],
+  ["staff",async()=>{const r=await db.from("command_profiles").select("id,user_id,full_name,email,phone,role,department_id,designation,is_active,created_at").neq("role","founder").order("created_at",{ascending:false});if(r.error)throw r.error;return r.data||[]}],
+  ["work",()=>selectRows("command_work_items")],
+  ["transactions",()=>selectRows("command_transactions")],
+  ["invoices",()=>selectRows("command_invoices")],
+  ["marketing",()=>selectRows("command_marketing_visits")],
+  ["tasks",()=>selectRows("command_tasks")],
+  ["payments",()=>selectRows("command_payments")]
+ ];
+ const results=await Promise.all(jobs.map(async([key,run])=>{try{return {key,data:await run(),error:null}}catch(error){return {key,data:[],error}}}));
+ const failed=[];
+ for(const result of results){cache[result.key]=result.data;if(result.error)failed.push(result.key+": "+result.error.message)}
+ renderAll();
+ if(failed.length){
+  console.error("Some Founder data sources failed:",failed);
+  $("#connectionNotice").textContent="Founder connected. Some sections need database permissions/schema attention: "+failed.join(" | ");
+  notify("Some dashboard sections could not load. Department dropdowns are available.");
+ }else{
+  $("#connectionNotice").textContent="Connected as founder. Data access is controlled by Supabase Row Level Security.";
+ }
+}
+function populateRelations(){const departmentOptions='<option value="">Select department</option>'+cache.departments.filter(d=>d.is_active===true).map(d=>`<option value="${esc(d.id)}">${esc(d.name)}</option>`).join('');$$('.deptSelect').forEach(el=>{const selected=el.value;el.innerHTML=departmentOptions;if(selected)el.value=selected;});const staffDepartment=$("#staffDepartment");if(staffDepartment){const selected=staffDepartment.value;staffDepartment.innerHTML=departmentOptions;if(selected)staffDepartment.value=selected;}const paymentSelect=$("#paymentInvoice");if(paymentSelect){const current=paymentSelect.value;paymentSelect.innerHTML='<option value="">Select unpaid invoice</option>'+cache.invoices.filter(i=>i.kind==='invoice'&&Number(i.balance_due||0)>0&&!['cancelled','rejected'].includes(i.status)).map(i=>`<option value="${esc(i.id)}">${esc(i.invoice_no)} · ${esc(cache.customers.find(c=>c.id===i.customer_id)?.name||'Customer')} · Balance ${fmtMoney(i.balance_due)}</option>`).join('');if(current)paymentSelect.value=current;}const customerOptions='<option value="">Select customer</option>'+cache.customers.map(c=>`<option value="${esc(c.id)}">${esc(c.serial_no||'No serial')} — ${esc(c.name)}</option>`).join('');$$('.customerSelect').forEach(el=>{const v=el.value;el.innerHTML=customerOptions; if(v)el.value=v;});const projectOptions='<option value="">Select project</option>'+cache.projects.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');$$('.projectSelect').forEach(el=>{const v=el.value;el.innerHTML=projectOptions; if(v)el.value=v;});const staffOptions='<option value="">Unassigned</option>'+cache.staff.filter(x=>x.is_active&&x.role==='staff').map(x=>`<option value="${esc(x.user_id)}">${esc(x.full_name)} · ${esc(cache.departments.find(d=>d.id===x.department_id)?.name||'')}</option>`).join('');$$('.staffSelect').forEach(el=>{const v=el.value;el.innerHTML=staffOptions;if(v)el.value=v;});}
 function renderAll(){populateRelations();renderOverview();renderBusinesses();renderEnquiries();renderCustomers();renderProjects();renderStaff();renderMarketing();renderFinance();populateInvoiceCustomers();renderReports();if(activeDepartmentId)renderDepartmentDetail()}
 function renderOverview(){const c=cache;const income=c.payments.reduce((s,x)=>s+Number(x.amount||0),0);const expenses=c.transactions.filter(x=>x.type==="expense").reduce((s,x)=>s+Number(x.amount||0),0);const outstanding=c.invoices.filter(x=>!["paid","cancelled","draft","rejected"].includes(String(x.status).toLowerCase())).reduce((s,x)=>s+Number(x.balance_due??x.total??0),0);$("#kRevenue").textContent=fmtMoney(income);$("#kExpenses").textContent=fmtMoney(expenses);$("#kOutstanding").textContent=fmtMoney(outstanding);$("#kProjects").textContent=c.projects.filter(x=>x.status!=="completed").length;$("#kCustomers").textContent=c.customers.length;$("#kEnquiries").textContent=c.enquiries.filter(x=>!["converted","closed"].includes(x.status)).length;$("#kStaff").textContent=c.staff.filter(x=>x.is_active===true).length;$("#kApprovals").textContent="—";$("#financePulse").innerHTML=`<div style="display:flex;justify-content:space-around;padding:30px 0"><div><b style="color:#8eaeff">${fmtMoney(income)}</b><p>Revenue</p></div><div><b style="color:#63d1ed">${fmtMoney(expenses)}</b><p>Expenses</p></div></div>`;$("#recentActivity").innerHTML=c.enquiries.slice(0,4).map(x=>`<p style="border-bottom:1px solid var(--line);padding:7px 0">${safeText(x.name)} — ${safeText(c.departments.find(d=>d.id===x.department_id)?.name)} <small class="muted">${fmtDate(x.created_at)}</small></p>`).join("")||"No activity recorded yet.";rows($("#priorityRows"),c.enquiries.filter(x=>!["converted","closed"].includes(x.status)).slice(0,8),[{key:"name"},{key:"department_id",html:x=>safeText(cache.departments.find(d=>d.id===x.department_id)?.name)},{key:"phone"},{key:"created_at",html:x=>fmtDate(x.created_at)},{key:"status"},{key:"id",html:x=>`<button class="btn secondary" data-convert="${esc(x.id)}">Confirm customer</button>`}],"No enquiries recorded yet.");}
 const DEPT_BRANDS=[{code:"TBD-BD",name:"TBD Builders & Developers",logo:"tbd-builders-logo.png",tag:"Construction & development"},{code:"SR-PRIME",name:"SR PRIME Properties",logo:"sr-prime-logo.png",tag:"Properties & real estate"},{code:"AURELIV",name:"AURELIV Interior Designs",logo:"aureliv-logo.png",tag:"Interior design"},{code:"COREVA",name:"COREVA Business Solutions",logo:"coreva-logo.png",tag:"Business solutions"},{code:"VELORA-D",name:"VELORA DIGITAL",logo:"velora-digital-logo.png",tag:"Digital services"},{code:"VELORA-T",name:"VELORA TAP",logo:"velora-tap-logo.png",tag:"NFC products & digital identity"},{code:"RIJAL",name:"RIJAL AL-FAJR",logo:"rijal-al-fajr-logo.png",tag:"Community initiative"}];
