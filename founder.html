@@ -219,7 +219,43 @@ function wireEvents(){
  if(b.dataset.download){const {data,error}=await db.storage.from("command-documents").createSignedUrl(b.dataset.download,60);if(error)throw error;window.open(data.signedUrl,"_blank","noopener");}
  }catch(err){notify(err.message||"Action failed.")}});
 }
-async function boot(){if(!db){$("#connectionNotice").textContent="Supabase library did not load. Check network access.";return}await fillDepartments();wireEvents();const {data,error}=await db.auth.getSession();if(error){notify(error.message);return}if(data.session){try{currentUser=data.session.user;currentProfile=await getProfile(currentUser);if(currentProfile?.role==="founder")await startApp();else{await db.auth.signOut();notify("This account does not have founder access.")}}catch(e){notify(e.message)}}}
+async function boot(){
+  if(!db){
+    $("#connectionNotice").textContent="Supabase library did not load. Check network access.";
+    notify("Supabase library did not load. Check your internet connection.");
+    return;
+  }
+
+  // Register UI handlers first, but do not query protected tables yet.
+  // The department table is readable only by the authenticated role.
+  wireEvents();
+
+  try{
+    const {data,error}=await db.auth.getSession();
+    if(error) throw error;
+
+    if(!data?.session){
+      // Stay on the sign-in screen. No command_departments request is made
+      // while the browser is using the anonymous role.
+      return;
+    }
+
+    currentUser=data.session.user;
+    currentProfile=await getProfile(currentUser);
+    if(!currentProfile || currentProfile.role!=="founder" || currentProfile.is_active===false){
+      await db.auth.signOut();
+      currentUser=null;
+      currentProfile=null;
+      notify("This account does not have active Founder access.");
+      return;
+    }
+
+    await startApp();
+  }catch(e){
+    console.error("Founder portal startup failed:",e);
+    notify(e?.message||"Could not initialise Founder Command.");
+  }
+}
 boot();
 </script>
 </body>
