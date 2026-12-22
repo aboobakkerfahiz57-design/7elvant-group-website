@@ -136,8 +136,18 @@
 const SUPABASE_URL="https://acujujshziompbumngpp.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_lfSkqRan7vLzyM8EQC5uQg_K4r0Q1qC";
 const DEPARTMENTS=["TBD Builders & Developers","SR PRIME Properties","AURELIV Interior Designs","COREVA Business Solutions","VELORA DIGITAL","VELORA TAP","RIJAL AL-FAJR"];
-const db=window.supabase?.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
-let currentUser=null,currentProfile=null,cache={customers:[],enquiries:[],projects:[],staff:[],departments:[],work:[],transactions:[],invoices:[],payments:[],marketing:[],tasks:[]},currentDocument=null;
+// Safari/iOS can reject localStorage access in some privacy modes. Keep a safe
+// in-memory fallback so authentication can still complete in the current tab.
+const authMemory=new Map();
+const safeAuthStorage={
+ getItem(key){try{return window.localStorage.getItem(key)}catch(_){return authMemory.get(key)??null}},
+ setItem(key,value){try{window.localStorage.setItem(key,value)}catch(_){authMemory.set(key,value)}},
+ removeItem(key){try{window.localStorage.removeItem(key)}catch(_){}authMemory.delete(key)}
+};
+const db=window.supabase?.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{
+ auth:{storage:safeAuthStorage,autoRefreshToken:true,persistSession:true,detectSessionInUrl:false,flowType:"pkce"}
+});
+let currentUser=null,currentProfile=null,appStarting=null,cache={customers:[],enquiries:[],projects:[],staff:[],departments:[],work:[],transactions:[],invoices:[],payments:[],marketing:[],tasks:[]},currentDocument=null;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmtMoney=n=>new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:2}).format(Number(n||0));
@@ -158,9 +168,55 @@ function bindForm(id,handler){$(id).addEventListener("submit",async e=>{e.preven
 function openWa(phone,message){const digits=String(phone||"").replace(/\D/g,"");return "https://wa.me/"+digits+"?text="+encodeURIComponent(message)}
 function thankYou(d){return `Hello ${d.contact_name},\n\nThank you for taking the time to speak with the 7ELVANT GROUP team. We appreciate the opportunity to meet you and understand ${d.company_name}'s requirements.\n\nDepartment discussed: ${d.department}\nPurpose: ${d.purpose}\n\n7ELVANT GROUP — WHERE AMBITION MEETS OPPORTUNITY.\n\nOur business divisions:\n• TBD Builders & Developers\n• SR PRIME Properties\n• AURELIV Interior Designs\n• COREVA Business Solutions\n• VELORA DIGITAL\n• VELORA TAP\n• RIJAL AL-FAJR\n\nWebsite: https://7elvant.com\n\nWe look forward to staying connected.\nRegards,\n${d.staff_name}\n7ELVANT GROUP`;}
 function safeText(v){return esc(v||"—")}
-async function login(e){e.preventDefault();const b=$("#loginSubmit");setLoading(b,true,"Signing in…");try{const {data,error}=await db.auth.signInWithPassword({email:$("#loginEmail").value.trim(),password:$("#loginPassword").value});if(error)throw error;currentUser=data.user;currentProfile=await getProfile(currentUser);if(currentProfile?.role!=="founder"){await db.auth.signOut();throw new Error("This account is not assigned the founder role.")}await startApp()}catch(err){notify(err.message)}finally{setLoading(b,false)}}
-async function startApp(){currentUser=(await db.auth.getUser()).data.user;currentProfile=await getProfile(currentUser);if(!currentProfile||currentProfile.role!=="founder"){notify("Founder access is not configured in command_profiles.");return}$("#loginWrap").classList.add("hide");$("#signedUser").textContent=currentProfile.full_name||currentUser.email;$("#today").textContent=new Date().toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"});$("#connectionNotice").textContent="Supabase authentication connected. Loading founder records…";$("#systemStatus").textContent="Authenticated as "+currentUser.email;await refreshAll();$("#connectionNotice").textContent="Connected as founder. Data access is controlled by Supabase Row Level Security."}
-async function signOut(){await db.auth.signOut();location.reload()}
+async function activateFounderSession(user,profile){
+ if(!user) throw new Error("Supabase did not return an authenticated user.");
+ if(!profile || profile.role!=="founder" || profile.is_active===false){
+  throw new Error("This account does not have active Founder access in command_profiles.");
+ }
+ currentUser=user;currentProfile=profile;
+ // Reveal the dashboard only after the authenticated profile is confirmed.
+ $("#signedUser").textContent=profile.full_name||user.email;
+ $("#today").textContent=new Date().toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"});
+ $("#connectionNotice").textContent="Supabase authentication connected. Loading founder records…";
+ $("#systemStatus").textContent="Authenticated as "+user.email;
+ $("#loginWrap").classList.add("hide");
+ await refreshAll();
+}
+async function startApp(user=null,profile=null){
+ if(appStarting) return appStarting;
+ appStarting=(async()=>{
+  let activeUser=user,activeProfile=profile;
+  if(!activeUser){
+   const {data,error}=await db.auth.getSession();
+   if(error) throw error;
+   activeUser=data?.session?.user||null;
+  }
+  if(!activeUser) throw new Error("Your sign-in session was not found. Please sign in again.");
+  if(!activeProfile) activeProfile=await getProfile(activeUser);
+  await activateFounderSession(activeUser,activeProfile);
+ })();
+ try{return await appStarting}finally{appStarting=null}
+}
+async function login(e){
+ e.preventDefault();
+ const b=$("#loginSubmit");
+ setLoading(b,true,"Signing in…");
+ try{
+  const {data,error}=await db.auth.signInWithPassword({email:$("#loginEmail").value.trim(),password:$("#loginPassword").value});
+  if(error) throw error;
+  if(!data?.session||!data?.user) throw new Error("Sign-in completed without a session. Please try again.");
+  const profile=await getProfile(data.user);
+  await startApp(data.user,profile);
+  $("#loginPassword").value="";
+ }catch(err){
+  console.error("Founder sign-in failed:",err);
+  notify(err?.message||"Unable to sign in. Please try again.");
+ }finally{setLoading(b,false)}
+}
+async function signOut(){
+ try{await db.auth.signOut({scope:"local"})}catch(e){console.warn("Sign-out:",e)}
+ currentUser=null;currentProfile=null;location.reload();
+}
 async function refreshAll(){try{const [enquiries,customers,projects,staff,departments,work,transactions,invoices,marketing,tasks,payments]=await Promise.all([selectRows("command_enquiries"),selectRows("command_customers"),selectRows("command_projects"),db.from("command_profiles").select("id,user_id,full_name,email,phone,role,department_id,designation,is_active,created_at").neq("role","founder").order("created_at",{ascending:false}),db.from("command_departments").select("id,code,name,is_active").order("name"),selectRows("command_work_items"),selectRows("command_transactions"),selectRows("command_invoices"),selectRows("command_marketing_visits"),selectRows("command_tasks"),selectRows("command_payments")]);if(staff.error)throw staff.error;if(departments.error)throw departments.error;Object.assign(cache,{enquiries,customers,projects,staff:staff.data||[],departments:departments.data||[],work,transactions,invoices,marketing,tasks,payments});renderAll()}catch(e){console.error(e);$("#connectionNotice").textContent="Supabase login succeeded, but one or more expected database tables, columns or policies are unavailable: "+e.message;notify("Database connection issue: "+e.message)}}
 function populateRelations(){const paymentSelect=$("#paymentInvoice");if(paymentSelect){const current=paymentSelect.value;paymentSelect.innerHTML='<option value="">Select unpaid invoice</option>'+cache.invoices.filter(i=>i.kind==='invoice'&&Number(i.balance_due||0)>0&&!['cancelled','rejected'].includes(i.status)).map(i=>`<option value="${esc(i.id)}">${esc(i.invoice_no)} · ${esc(cache.customers.find(c=>c.id===i.customer_id)?.name||'Customer')} · Balance ${fmtMoney(i.balance_due)}</option>`).join('');if(current)paymentSelect.value=current;}const customerOptions='<option value="">Select customer</option>'+cache.customers.map(c=>`<option value="${esc(c.id)}">${esc(c.serial_no||'No serial')} — ${esc(c.name)}</option>`).join('');$$('.customerSelect').forEach(el=>{const v=el.value;el.innerHTML=customerOptions; if(v)el.value=v;});const projectOptions='<option value="">Select project</option>'+cache.projects.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');$$('.projectSelect').forEach(el=>{const v=el.value;el.innerHTML=projectOptions; if(v)el.value=v;});const staffOptions='<option value="">Unassigned</option>'+cache.staff.filter(x=>x.is_active&&x.role==='staff').map(x=>`<option value="${esc(x.user_id)}">${esc(x.full_name)} · ${esc(cache.departments.find(d=>d.id===x.department_id)?.name||'')}</option>`).join('');$$('.staffSelect').forEach(el=>{const v=el.value;el.innerHTML=staffOptions;if(v)el.value=v;});}
 function renderAll(){populateRelations();renderOverview();renderBusinesses();renderEnquiries();renderCustomers();renderProjects();renderStaff();renderMarketing();renderFinance();populateInvoiceCustomers();renderReports();if(activeDepartmentId)renderDepartmentDetail()}
@@ -220,41 +276,38 @@ function wireEvents(){
  }catch(err){notify(err.message||"Action failed.")}});
 }
 async function boot(){
-  if(!db){
-    $("#connectionNotice").textContent="Supabase library did not load. Check network access.";
-    notify("Supabase library did not load. Check your internet connection.");
-    return;
+ if(!db){
+  $("#connectionNotice").textContent="Supabase library did not load. Check network access.";
+  notify("Supabase library did not load. Check your internet connection.");
+  return;
+ }
+ wireEvents();
+ // Listen for restored sessions as well as newly-created sessions. This is
+ // important on iOS Safari, where the page may resume after being backgrounded.
+ db.auth.onAuthStateChange((event,session)=>{
+  if((event==="SIGNED_IN"||event==="INITIAL_SESSION"||event==="TOKEN_REFRESHED")&&session?.user){
+   if(!currentUser || currentUser.id!==session.user.id){
+    Promise.resolve().then(()=>startApp(session.user)).catch(err=>{
+     console.error("Founder session activation failed:",err);
+     notify(err?.message||"Founder session could not be restored.");
+    });
+   }
   }
-
-  // Register UI handlers first, but do not query protected tables yet.
-  // The department table is readable only by the authenticated role.
-  wireEvents();
-
-  try{
-    const {data,error}=await db.auth.getSession();
-    if(error) throw error;
-
-    if(!data?.session){
-      // Stay on the sign-in screen. No command_departments request is made
-      // while the browser is using the anonymous role.
-      return;
-    }
-
-    currentUser=data.session.user;
-    currentProfile=await getProfile(currentUser);
-    if(!currentProfile || currentProfile.role!=="founder" || currentProfile.is_active===false){
-      await db.auth.signOut();
-      currentUser=null;
-      currentProfile=null;
-      notify("This account does not have active Founder access.");
-      return;
-    }
-
-    await startApp();
-  }catch(e){
-    console.error("Founder portal startup failed:",e);
-    notify(e?.message||"Could not initialise Founder Command.");
+  if(event==="SIGNED_OUT"){
+   currentUser=null;currentProfile=null;
+   $("#loginWrap").classList.remove("hide");
   }
+ });
+ try{
+  const {data,error}=await db.auth.getSession();
+  if(error) throw error;
+  if(!data?.session?.user) return;
+  const profile=await getProfile(data.session.user);
+  await startApp(data.session.user,profile);
+ }catch(e){
+  console.error("Founder portal startup failed:",e);
+  notify(e?.message||"Could not initialise Founder Command.");
+ }
 }
 boot();
 </script>
